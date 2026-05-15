@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Workbook</title>
+  <meta name="description" content="A notebook-style workbook for applying the curriculum to real repos and workstreams.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #08192a;
+      --paper: #f6efe2;
+      --ink: #153247;
+      --muted: #566a7a;
+      --line: #d7c8b2;
+      --accent: #d96c32;
+      --teal: #2d7a6d;
+      --shadow: 0 24px 64px rgba(2, 10, 20, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(45, 122, 109, 0.16), transparent 28%),
+        radial-gradient(circle at 85% 14%, rgba(217, 108, 50, 0.16), transparent 28%),
+        linear-gradient(180deg, #08192a 0%, #12324f 54%, #102741 100%);
+      color: #dce6f0;
+      padding: 24px;
+    }
+
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero,
+    .card,
+    .footer {
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(10, 24, 39, 0.76);
+      backdrop-filter: blur(16px);
+    }
+
+    .hero {
+      padding: 28px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(220, 230, 240, 0.72);
+    }
+
+    h1,
+    h2 {
+      margin: 0;
+      font-family: "Fraunces", Georgia, serif;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    h1 { font-size: clamp(2rem, 4vw, 3.6rem); }
+    h2 { font-size: 1.55rem; margin-bottom: 14px; color: var(--ink); }
+
+    .hero p,
+    .card p,
+    .card li,
+    .card td,
+    .card th {
+      line-height: 1.65;
+    }
+
+    .hero-copy {
+      max-width: 58rem;
+      color: rgba(220, 230, 240, 0.82);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #fff7f0;
+      background: rgba(217, 108, 50, 0.88);
+      font-weight: 700;
+    }
+
+    .chip.secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #dce6f0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card {
+      padding: 22px;
+      background: linear-gradient(180deg, rgba(255, 248, 239, 0.98), rgba(246, 239, 226, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .card.wide {
+      grid-column: 1 / -1;
+    }
+
+    .card p,
+    .card li,
+    .card td,
+    .card th {
+      color: var(--muted);
+    }
+
+    .list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      text-align: left;
+      vertical-align: top;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    pre {
+      margin: 0;
+      padding: 16px;
+      border-radius: 18px;
+      background: #10233a;
+      color: #f5efe2;
+      font-family: "IBM Plex Mono", monospace;
+      overflow-x: auto;
+      line-height: 1.55;
+    }
+
+    .footer {
+      padding: 20px 22px;
+    }
+
+    .footer p {
+      margin: 0;
+      color: rgba(220, 230, 240, 0.78);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 820px) {
+      body { padding: 16px; }
+      .grid { grid-template-columns: 1fr; }
+      .card.wide { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <span class="eyebrow">Practice Layer</span>
+      <h1>Project Workbook</h1>
+      <p class="hero-copy">Use this workbook when the course is supposed to improve your existing projects, not just expand your reading list. The job is to move from vague intention to a clean queue, a scoped lab, and one preserved lesson.</p>
+      <div class="actions">
+        <a class="chip" href="../readme.html">Back to studio</a>
+        <a class="chip secondary" href="./workflow-patterns.html">Workflow diagrams</a>
+        <a class="chip secondary" href="./foundations-stack-guide.html">Foundations guide</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Queue Format</h2>
+        <p>Keep one line per repo or initiative. This makes duplicates visible and keeps stalled work honest.</p>
+        <pre>repo | desired outcome | next lab | evidence to look for
+Extension cleanup sandbox | clean extension architecture | instruction file audit | easier review diff
+podcast transcripts | reduce manual post-processing | task + prompt loop | fewer repeated edits</pre>
+      </article>
+
+      <article class="card">
+        <h2>Queue Hygiene</h2>
+        <ul class="list">
+          <li>Merge duplicates weekly.</li>
+          <li>Retire items that no longer matter.</li>
+          <li>Keep the next lab concrete enough to start in one sitting.</li>
+          <li>Prefer one finished cleanup pass over five vague improvement promises.</li>
+        </ul>
+      </article>
+
+      <article class="card wide">
+        <h2>One-Project Sprint</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>What to capture</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Repo</td>
+              <td>Name the project and the surface you are touching.</td>
+            </tr>
+            <tr>
+              <td>Friction</td>
+              <td>Describe the repeated prompt, setup issue, messy structure, or validation gap you want to reduce.</td>
+            </tr>
+            <tr>
+              <td>Module move</td>
+              <td>Name the module you are applying and the artifact it should produce.</td>
+            </tr>
+            <tr>
+              <td>Evidence</td>
+              <td>Record the diff, command output, screenshot, or workflow note that proves the repo improved.</td>
+            </tr>
+            <tr>
+              <td>Promotion</td>
+              <td>State what should become a prompt, instruction, task, profile, or skill after the sprint.</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="card">
+        <h2>Notebook Prompts</h2>
+        <ul class="list">
+          <li>What changed in the repo, not just in my understanding?</li>
+          <li>What repeated instruction should stop living only in chat?</li>
+          <li>What evidence actually proves the workflow got better?</li>
+          <li>What should stay local because it is context-specific?</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Promotion Ladder</h2>
+        <ul class="list">
+          <li>Workbench note</li>
+          <li>Module note</li>
+          <li>Prompt or instruction</li>
+          <li>Task or profile</li>
+          <li>Skill, agent, or MCP workflow</li>
+        </ul>
+      </article>
+
+      <article class="card wide">
+        <h2>Weekly Review Template</h2>
+        <pre>Projects touched:
+Most useful module this week:
+Best evidence collected:
+Repeated prompt I should retire:
+Environment friction still unresolved:
+Next project in queue:
+What gets promoted into a durable asset next:</pre>
+      </article>
+    </section>
+
+    <section class="footer">
+      <p>The workbook exists to turn learning into visible repo improvement. If it is not helping you pick the next concrete move, simplify the queue and shorten the sprint.</p>
+    </section>
+  </main>
+</body>
+</html>

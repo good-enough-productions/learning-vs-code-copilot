@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VS Code Environment Playbook</title>
+  <meta name="description" content="A practical guide to settings, extensions, profiles, and trust decisions for VS Code AI workflows.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #091a2b;
+      --panel: rgba(12, 34, 54, 0.9);
+      --paper: #f7efe1;
+      --ink: #143047;
+      --muted: #536779;
+      --line: #d8c8b0;
+      --accent: #d96c32;
+      --teal: #2b7a6c;
+      --gold: #efc25d;
+      --shadow: 0 24px 64px rgba(2, 10, 20, 0.3);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(239, 194, 93, 0.14), transparent 28%),
+        radial-gradient(circle at 85% 10%, rgba(43, 122, 108, 0.16), transparent 30%),
+        linear-gradient(180deg, #08192a 0%, #133352 54%, #102741 100%);
+      color: #dce6f0;
+      padding: 24px;
+    }
+
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero,
+    .card,
+    .footer {
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      background: rgba(10, 24, 39, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+    }
+
+    .hero {
+      padding: 28px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(220, 230, 240, 0.72);
+      margin-bottom: 10px;
+    }
+
+    h1,
+    h2 {
+      margin: 0;
+      font-family: "Fraunces", Georgia, serif;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.6rem);
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin-bottom: 14px;
+      color: var(--ink);
+    }
+
+    .hero p,
+    .card p,
+    .card li,
+    .card td,
+    .card th {
+      color: rgba(220, 230, 240, 0.82);
+      line-height: 1.65;
+    }
+
+    .hero-copy {
+      max-width: 56rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #fff7f0;
+      background: rgba(217, 108, 50, 0.86);
+      font-weight: 700;
+    }
+
+    .chip.secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #dce6f0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card {
+      padding: 22px;
+      background: linear-gradient(180deg, rgba(255, 248, 239, 0.98), rgba(246, 239, 226, 0.96));
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .card.wide {
+      grid-column: 1 / -1;
+    }
+
+    .card p,
+    .card li,
+    .card td,
+    .card th {
+      color: var(--muted);
+    }
+
+    .list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(20, 48, 71, 0.06);
+      border: 1px solid rgba(20, 48, 71, 0.12);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      text-align: left;
+      vertical-align: top;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    code,
+    pre {
+      font-family: "IBM Plex Mono", monospace;
+    }
+
+    pre {
+      margin: 0;
+      padding: 16px;
+      border-radius: 18px;
+      background: #10233a;
+      color: #f5efe2;
+      overflow-x: auto;
+      line-height: 1.55;
+    }
+
+    .footer {
+      padding: 20px 22px;
+    }
+
+    .footer p {
+      margin: 0;
+      color: rgba(220, 230, 240, 0.78);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 820px) {
+      body { padding: 16px; }
+      .grid { grid-template-columns: 1fr; }
+      .card.wide { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <span class="eyebrow">Environment Layer</span>
+      <h1>VS Code Environment Playbook</h1>
+      <p class="hero-copy">This is the room your Copilot workflow lives in. If settings are drifting, extensions are noisy, and profiles are undefined, the AI loop will feel inconsistent no matter how good the prompt is.</p>
+      <div class="actions">
+        <a class="chip" href="../readme.html">Back to studio</a>
+        <a class="chip secondary" href="./workflow-patterns.html">Workflow diagrams</a>
+        <a class="chip secondary" href="./project-workbook.html">Project workbook</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Audit First</h2>
+        <ul class="list">
+          <li>Open settings with <code>@modified</code> and separate durable preferences from repo-specific behavior.</li>
+          <li>List installed extensions and bucket them into core, contextual, and experimental.</li>
+          <li>Check whether your terminal, Problems view, and file navigation support one clean loop or force constant context switching.</li>
+          <li>Name the profiles you actually need. Most people need fewer than they think.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Profile Pack</h2>
+        <div class="pill-row">
+          <span class="pill">Research</span>
+          <span class="pill">Build</span>
+          <span class="pill">Review</span>
+        </div>
+        <p>Keep profiles purpose-based rather than client-based. A research profile can favor reading, search, and note capture. A build profile can hold the heavy extension stack. A review profile can stay quiet and diff-friendly.</p>
+      </article>
+
+      <article class="card wide">
+        <h2>Decision Ladder</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Surface</th>
+              <th>Use it for</th>
+              <th>Typical examples</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>User settings</td>
+              <td>Durable preferences you want in almost every repo</td>
+              <td>Font choices, terminal shell, search defaults, editor ergonomics</td>
+            </tr>
+            <tr>
+              <td>Workspace settings</td>
+              <td>Repo-specific rules</td>
+              <td>Formatter choice, generated file exclusions, language tooling, file associations</td>
+            </tr>
+            <tr>
+              <td>Profile</td>
+              <td>A whole operating mode</td>
+              <td>Research, AI-heavy coding, debugging, review-only, docs authoring</td>
+            </tr>
+            <tr>
+              <td>Extension recommendation</td>
+              <td>Helpful tools a repo benefits from</td>
+              <td>Language support, linters, testing helpers, container tooling</td>
+            </tr>
+            <tr>
+              <td>User task</td>
+              <td>Portable automation</td>
+              <td>Named commands, repair loops, exporters, build steps</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="card">
+        <h2>Extension Governance</h2>
+        <ul class="list">
+          <li><strong>Core</strong>: used across most repos and missed immediately when absent.</li>
+          <li><strong>Contextual</strong>: belongs to a repo or profile, not your global stack.</li>
+          <li><strong>Experimental</strong>: has a real trial and an exit date.</li>
+          <li>Favor publisher trust, clear update history, and a named use case over novelty.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Cross-Device Checklist</h2>
+        <ul class="list">
+          <li>Enable Settings Sync for prompts, instructions, profiles, extensions, tasks, and MCP servers.</li>
+          <li>Export any web-app or notebook state that still lives outside VS Code Sync.</li>
+          <li>Verify one profile on a second machine before assuming your whole setup is portable.</li>
+          <li>Record what still requires manual setup so you can decide whether it deserves automation.</li>
+        </ul>
+      </article>
+
+      <article class="card wide">
+        <h2>Baseline Questions</h2>
+        <pre>1. What friction happens before Copilot says anything?
+2. Which settings are global habits and which are repo rules?
+3. Which extensions would I remove first if I had to rebuild today?
+4. Which profile would I hand to future-me for focused AI work?
+5. What is still not portable across desktop, laptop, and phone?</pre>
+      </article>
+    </section>
+
+    <section class="footer">
+      <p>Use this guide when the workflow feels noisy or inconsistent. Fix the room first, then optimize prompts and agents inside it.</p>
+    </section>
+  </main>
+</body>
+</html>

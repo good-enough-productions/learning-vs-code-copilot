@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subagent Studio Playbook</title>
+  <meta name="description" content="A VS Code-native playbook for improving HTML learning artifacts with custom agents, prompt files, and evidence capture.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #08192a;
+      --canvas-2: #12324f;
+      --paper: #f6efe2;
+      --ink: #173247;
+      --muted: #576b7b;
+      --line: #d7c8b2;
+      --accent: #d96c32;
+      --teal: #2d7a6d;
+      --gold: #f0bf4d;
+      --shadow: 0 24px 64px rgba(2, 10, 20, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      color: #dce6f0;
+      background:
+        radial-gradient(circle at top left, rgba(45, 122, 109, 0.18), transparent 28%),
+        radial-gradient(circle at 85% 14%, rgba(217, 108, 50, 0.16), transparent 28%),
+        linear-gradient(180deg, var(--canvas) 0%, var(--canvas-2) 56%, #102741 100%);
+      padding: 24px;
+    }
+
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero,
+    .card,
+    .footer {
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(10, 24, 39, 0.76);
+      backdrop-filter: blur(16px);
+    }
+
+    .hero {
+      padding: 28px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(220, 230, 240, 0.72);
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-family: "Fraunces", Georgia, serif;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    h1 { font-size: clamp(2rem, 4vw, 3.4rem); }
+    h2 { font-size: 1.55rem; color: var(--ink); margin-bottom: 14px; }
+    h3 { font-size: 1.1rem; color: var(--ink); margin-bottom: 10px; }
+
+    .hero-copy {
+      max-width: 58rem;
+      color: rgba(220, 230, 240, 0.82);
+      line-height: 1.7;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #fff7f0;
+      background: rgba(217, 108, 50, 0.9);
+      font-weight: 700;
+    }
+
+    .chip.secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #dce6f0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card {
+      padding: 22px;
+      background: linear-gradient(180deg, rgba(255, 248, 239, 0.98), rgba(246, 239, 226, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .card.wide {
+      grid-column: 1 / -1;
+    }
+
+    .card p,
+    .card li,
+    .card td,
+    .card th {
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .workflow-grid,
+    .agent-grid,
+    .decision-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .workflow-grid,
+    .agent-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .decision-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .mini-card {
+      padding: 18px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.54);
+    }
+
+    .kicker {
+      display: inline-block;
+      margin-bottom: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(23, 50, 71, 0.66);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      text-align: left;
+      vertical-align: top;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    code,
+    pre {
+      font-family: "IBM Plex Mono", monospace;
+    }
+
+    pre {
+      margin: 0;
+      padding: 16px;
+      border-radius: 18px;
+      background: #10233a;
+      color: #f5efe2;
+      overflow-x: auto;
+      line-height: 1.55;
+    }
+
+    .resource-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .resource-link {
+      display: block;
+      text-decoration: none;
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.58);
+    }
+
+    .resource-link strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .resource-link span {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .footer {
+      padding: 20px 22px;
+    }
+
+    .footer p {
+      margin: 0;
+      color: rgba(220, 230, 240, 0.78);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 900px) {
+      .grid,
+      .workflow-grid,
+      .agent-grid,
+      .decision-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      body { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <span class="eyebrow">Workflow Guide</span>
+      <h1>Subagent Studio Playbook</h1>
+      <p class="hero-copy">This page turns the Learning VS Code Copilot project into a small agent factory for HTML artifacts. The stack is deliberately simple: use VS Code-native custom agents, prompt files, and instructions for the local workflow first, then graduate to LangGraph only when background execution or remote workers become real requirements.</p>
+      <div class="actions">
+        <a class="chip" href="../readme.html">Back to studio</a>
+        <a class="chip secondary" href="../readme-before-after.html">Before / after report</a>
+        <a class="chip secondary" href="../.github/prompts/improve-learning-artifact.prompt.md">Open prompt file</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Why this stack</h2>
+        <ul class="list">
+          <li>The work is local, file-centric, and tightly tied to one HTML artifact at a time.</li>
+          <li>VS Code custom agents already give you persona, tool restrictions, handoffs, and subagent routing.</li>
+          <li>The reviewer agent creates the adversarial feedback loop: build, challenge, tighten, then publish evidence.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>What gets created</h2>
+        <ul class="list">
+          <li><code>.github/copilot-instructions.md</code> for project context and guardrails.</li>
+          <li><code>.github/instructions/html-artifacts.instructions.md</code> for page-level rules.</li>
+          <li><code>.github/prompts/improve-learning-artifact.prompt.md</code> as the reusable entry point.</li>
+          <li>A small custom-agent stack in <code>.github/agents/</code>.</li>
+        </ul>
+      </article>
+
+      <article class="card wide">
+        <h2>The Improvement Loop</h2>
+        <div class="workflow-grid">
+          <div class="mini-card">
+            <span class="kicker">Step 1</span>
+            <h3>Research</h3>
+            <p>Audit the target page, nearby guides, official docs, and strong GitHub examples. Decide what should improve before touching the HTML.</p>
+          </div>
+          <div class="mini-card">
+            <span class="kicker">Step 2</span>
+            <h3>Design</h3>
+            <p>Make the smallest focused HTML, CSS, and JavaScript changes that improve navigation, practical workflow support, or content clarity.</p>
+          </div>
+          <div class="mini-card">
+            <span class="kicker">Step 3</span>
+            <h3>Review</h3>
+            <p>Challenge the result with a read-only reviewer. Check navigation, accessibility, localStorage safety, and whether the change actually teaches better.</p>
+          </div>
+          <div class="mini-card">
+            <span class="kicker">Step 4</span>
+            <h3>Evidence</h3>
+            <p>Capture the outcome in a before / after page, a companion deep dive, or a reusable prompt so the workflow survives the chat session.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card wide">
+        <h2>Agent Roster</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Agent</th>
+              <th>Tools</th>
+              <th>Purpose</th>
+              <th>Why the scope is tight</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>studio-orchestrator</code></td>
+              <td><code>read</code>, <code>search</code>, <code>web</code>, <code>agent</code></td>
+              <td>Routes the work and decides the smallest high-value path.</td>
+              <td>It coordinates instead of editing directly, so the workflow stays inspectable.</td>
+            </tr>
+            <tr>
+              <td><code>artifact-researcher</code></td>
+              <td><code>read</code>, <code>search</code>, <code>web</code></td>
+              <td>Finds current state, gaps, references, and adjacent patterns.</td>
+              <td>Read-only research keeps planning separate from implementation.</td>
+            </tr>
+            <tr>
+              <td><code>artifact-designer</code></td>
+              <td><code>read</code>, <code>search</code>, <code>edit</code></td>
+              <td>Improves the HTML artifact and any tightly related companion pages.</td>
+              <td>It can edit, but it does not research broadly or review itself.</td>
+            </tr>
+            <tr>
+              <td><code>artifact-reviewer</code></td>
+              <td><code>read</code>, <code>search</code></td>
+              <td>Checks navigation, accessibility, localStorage safety, and evidence quality.</td>
+              <td>Least privilege makes the critique trustworthy and repeatable.</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="card wide">
+        <h2>File Map</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>File</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>.github/copilot-instructions.md</code></td>
+              <td>Workspace context and guardrails for this project.</td>
+            </tr>
+            <tr>
+              <td><code>.github/instructions/html-artifacts.instructions.md</code></td>
+              <td>Reusable HTML-specific rules for the artifact family.</td>
+            </tr>
+            <tr>
+              <td><code>.github/prompts/improve-learning-artifact.prompt.md</code></td>
+              <td>Reusable trigger for the research -> design -> review workflow.</td>
+            </tr>
+            <tr>
+              <td><code>.github/agents/*.agent.md</code></td>
+              <td>Orchestrator plus three focused worker agents.</td>
+            </tr>
+            <tr>
+              <td><code>readme-before-after.html</code></td>
+              <td>Evidence page that documents what changed and why.</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="card wide">
+        <h2>When to Stay Native vs Go Hybrid</h2>
+        <div class="decision-grid">
+          <div class="mini-card">
+            <span class="kicker">Stay native</span>
+            <h3>Custom agents</h3>
+            <p>Use this when the workflow stays inside VS Code, edits a few files, and benefits from clear persona boundaries plus tool restrictions.</p>
+          </div>
+          <div class="mini-card">
+            <span class="kicker">Still native</span>
+            <h3>Prompt + agent handoffs</h3>
+            <p>Use this when you want reusable entry points and guided phase changes, but not a separate runtime or job tracker.</p>
+          </div>
+          <div class="mini-card">
+            <span class="kicker">Go hybrid</span>
+            <h3>LangGraph / deepagents</h3>
+            <p>Reach for this only when you need background jobs, cancellation, tracked job IDs, or remote workers with separate compute profiles.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Starter prompts</h2>
+        <pre>Improve readme.html.
+
+Focus on navigation, practical workflow support, and resource quality.
+Preserve localStorage and export/import behavior.
+Create or update a before / after HTML artifact if the upgrade is meaningful.</pre>
+      </article>
+
+      <article class="card">
+        <h2>Best external references</h2>
+        <div class="resource-list">
+          <a class="resource-link" href="https://code.visualstudio.com/docs/copilot/customization/custom-agents" target="_blank" rel="noreferrer">
+            <strong>VS Code custom agents</strong>
+            <span>Primary reference for file format, handoffs, and tool scoping.</span>
+          </a>
+          <a class="resource-link" href="https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/create-custom-agents" target="_blank" rel="noreferrer">
+            <strong>GitHub custom agents</strong>
+            <span>Good for portability when the workflow needs to travel beyond the editor.</span>
+          </a>
+          <a class="resource-link" href="https://github.com/microsoftgbb/agentic-platform-engineering" target="_blank" rel="noreferrer">
+            <strong>Agentic Platform Engineering</strong>
+            <span>Concrete examples of chained prompts, custom agents, and automated Copilot workflows.</span>
+          </a>
+          <a class="resource-link" href="https://github.com/langchain-ai/async-deep-agents" target="_blank" rel="noreferrer">
+            <strong>LangChain async subagents</strong>
+            <span>Reference implementation for the moment your workflow truly needs background execution.</span>
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <section class="footer">
+      <p>The goal is not to collect more agent files than you can remember. The goal is to make improvement work easier to start, easier to review, and easier to preserve the next time you return to the project.</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Copilot Mastery Studio icon">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#102741"/>
+      <stop offset="100%" stop-color="#173754"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f0bf4d"/>
+      <stop offset="100%" stop-color="#da6b2d"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="396" cy="116" r="44" fill="#2d7a6d" opacity="0.92"/>
+  <path d="M118 120h112c36 0 65 29 65 65v190c-18-18-40-27-66-27H118c-18 0-32-14-32-32V152c0-18 14-32 32-32Z" fill="#fff8ee" opacity="0.96"/>
+  <path d="M394 120H282c-36 0-65 29-65 65v190c18-18 40-27 66-27h111c18 0 32-14 32-32V152c0-18-14-32-32-32Z" fill="#f1e4cd" opacity="0.98"/>
+  <path d="M256 154v232" stroke="#12263a" stroke-width="16" stroke-linecap="round" opacity="0.65"/>
+  <path d="M146 188h84" stroke="#d7c7ae" stroke-width="14" stroke-linecap="round"/>
+  <path d="M146 236h64" stroke="#d7c7ae" stroke-width="14" stroke-linecap="round"/>
+  <path d="M302 188h70" stroke="#c6b08b" stroke-width="14" stroke-linecap="round"/>
+  <path d="M302 236h92" stroke="#c6b08b" stroke-width="14" stroke-linecap="round"/>
+  <path d="M312 324c18-28 52-42 90-42h12v68h-20c-34 0-64 18-78 48l-12 26-34-15 14-31c6-14 15-27 28-54Z" fill="url(#accent)"/>
+  <circle cx="402" cy="282" r="16" fill="#fff8ee"/>
+  <circle cx="370" cy="364" r="14" fill="#2d7a6d"/>
+  <circle cx="312" cy="408" r="16" fill="#f0bf4d"/>
+</svg>

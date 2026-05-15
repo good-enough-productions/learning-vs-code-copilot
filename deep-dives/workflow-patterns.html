@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workflow Pattern Atlas</title>
+  <meta name="description" content="Diagram-based workflow patterns for AI-assisted development in VS Code.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #08192a;
+      --paper: #f6efe2;
+      --ink: #143047;
+      --muted: #556a7a;
+      --line: #d7c8b0;
+      --accent: #d96c32;
+      --teal: #2c7b6d;
+      --gold: #efbf50;
+      --shadow: 0 24px 64px rgba(2, 10, 20, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(217, 108, 50, 0.16), transparent 28%),
+        radial-gradient(circle at 85% 14%, rgba(44, 123, 109, 0.16), transparent 28%),
+        linear-gradient(180deg, #08192a 0%, #12324f 54%, #102741 100%);
+      color: #dce6f0;
+      padding: 24px;
+    }
+
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero,
+    .card,
+    .footer {
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(10, 24, 39, 0.76);
+      backdrop-filter: blur(16px);
+    }
+
+    .hero {
+      padding: 28px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(220, 230, 240, 0.72);
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-family: "Fraunces", Georgia, serif;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    h1 { font-size: clamp(2rem, 4vw, 3.6rem); }
+    h2 { font-size: 1.55rem; margin-bottom: 16px; color: var(--ink); }
+    h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--ink); }
+
+    .hero p,
+    .card p,
+    .card li {
+      line-height: 1.65;
+    }
+
+    .hero-copy {
+      max-width: 58rem;
+      color: rgba(220, 230, 240, 0.82);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #fff7f0;
+      background: rgba(217, 108, 50, 0.88);
+      font-weight: 700;
+    }
+
+    .chip.secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #dce6f0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: 1fr;
+    }
+
+    .card {
+      padding: 22px;
+      background: linear-gradient(180deg, rgba(255, 248, 239, 0.98), rgba(246, 239, 226, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted);
+    }
+
+    .diagram {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin: 16px 0;
+    }
+
+    .step,
+    .arrow {
+      border-radius: 18px;
+      padding: 14px 16px;
+      min-height: 68px;
+      display: grid;
+      align-content: center;
+    }
+
+    .step {
+      min-width: 150px;
+      flex: 1 1 150px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.62);
+    }
+
+    .step strong {
+      color: var(--ink);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .step span,
+    .arrow {
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .arrow {
+      font-family: "IBM Plex Mono", monospace;
+      background: rgba(20, 48, 71, 0.05);
+      border: 1px dashed rgba(20, 48, 71, 0.2);
+      min-width: 72px;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .footer {
+      padding: 20px 22px;
+    }
+
+    .footer p {
+      margin: 0;
+      color: rgba(220, 230, 240, 0.78);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 820px) {
+      body { padding: 16px; }
+      .arrow { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <span class="eyebrow">Diagram Layer</span>
+      <h1>Workflow Pattern Atlas</h1>
+      <p class="hero-copy">These diagrams are not abstract process posters. They are operating loops you can reuse when you are editing code, auditing a repo, designing your environment, or evaluating a new tool path.</p>
+      <div class="actions">
+        <a class="chip" href="../readme.html">Back to studio</a>
+        <a class="chip secondary" href="./project-workbook.html">Project workbook</a>
+        <a class="chip secondary" href="./vscode-environment-playbook.html">Environment guide</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Edit and Repair Loop</h2>
+        <div class="diagram">
+          <div class="step"><strong>Scope</strong><span>Pick the smallest slice that actually controls the behavior.</span></div>
+          <div class="arrow">--&gt;</div>
+          <div class="step"><strong>Inspect</strong><span>Read the nearby code, test, or call site that decides the outcome.</span></div>
+          <div class="arrow">--&gt;</div>
+          <div class="step"><strong>Patch</strong><span>Make one small edit that tests the current hypothesis.</span></div>
+          <div class="arrow">--&gt;</div>
+          <div class="step"><strong>Validate</strong><span>Run the cheapest check that could prove the change wrong.</span></div>
+          <div class="arrow">--&gt;</div>
+          <div class="step"><strong>Capture</strong><span>Turn repeated guidance into a prompt, instruction, or task.</span></div>
+        </div>
+        <p>Use this when you are debugging, shipping a small feature, or cleaning up a local defect without reopening the whole repo.</p>
+      </article>
+
+      <article class="card">
+        <h2>Existing Project Cleanup Loop</h2>
+        <div class="diagram">
+          <div class="step"><strong>Audit</strong><span>Read the repo shape, friction points, and obvious duplication.</span></div>
+          <div class="arrow">--&gt;</div>
+          <div class="step"><strong>Queue</strong><span>Write one line per project or cleanup target.</span></div>
+          <div class="arrow">--&gt;</div>
+          <div class="step"><strong>Pick next slice</strong><span>Choose the smallest valuable cleanup, not the most ambitious one.</span></div>
+          <div class="arrow">--&gt;</div>
+          <div class="step"><strong>Improve</strong><span>Fix structure, prompts, validation, or runtime clarity.</span></div>
+          <div class="arrow">--&gt;</div>
+          <div class="step"><strong>Retrospective</strong><span>Record what should stay local and what should become durable.</span></div>
+        </div>
+        <p>Use this when the curriculum is supposed to improve your real repos, not just produce more notes.</p>
+      </article>
+
+      <article class="card">
+        <h2>Environment Design Loop</h2>
+        <div class="diagram">
+          <div class="step"><strong>Observe friction</strong><span>Name what feels noisy before you add tools.</span></div>
+          <div class="arrow">--&gt;</div>
+          <div class="step"><strong>Audit settings</strong><span>Check modified settings, profiles, and extension inventory.</span></div>
+          <div class="arrow">--&gt;</div>
+          <div class="step"><strong>Package</strong><span>Move stable choices into settings, profiles, or recommendations.</span></div>
+          <div class="arrow">--&gt;</div>
+          <div class="step"><strong>Sync check</strong><span>Verify what follows you to another machine and what does not.</span></div>
+        </div>
+        <p>Use this when the editor itself is the bottleneck and you keep compensating with prompts instead of fixing the environment.</p>
+      </article>
+
+      <article class="card">
+        <h2>Research Decision Loop</h2>
+        <div class="diagram">
+          <div class="step"><strong>Question</strong><span>Name the decision in plain language.</span></div>
+          <div class="arrow">--&gt;</div>
+          <div class="step"><strong>Compare</strong><span>Pick a few serious options and a fixed evaluation task.</span></div>
+          <div class="arrow">--&gt;</div>
+          <div class="step"><strong>Prototype</strong><span>Run the smallest practical test.</span></div>
+          <div class="arrow">--&gt;</div>
+          <div class="step"><strong>Commit</strong><span>Choose one path and document when to revisit it.</span></div>
+        </div>
+        <p>Use this when evaluating frameworks, models, or infrastructure so you stop browsing in circles.</p>
+      </article>
+
+      <article class="card">
+        <h2>Promotion Ladder</h2>
+        <ul class="list">
+          <li>Notebook thought: keep it local until it repeats.</li>
+          <li>Module note: tie the lesson to one context or repo.</li>
+          <li>Prompt or instruction: promote repeatable language or constraints.</li>
+          <li>Task or profile: promote repeatable commands or environment behavior.</li>
+          <li>Skill, agent, or MCP workflow: promote the multi-step loop only after the simpler layers are stable.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="footer">
+      <p>When you are unsure which tool or abstraction to use next, pick the diagram that matches the work and force yourself to leave behind one concrete artifact.</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,3521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Copilot Mastery Studio</title>
+  <meta name="description" content="A portable curriculum for mastering GitHub Copilot in Visual Studio Code.">
+  <meta name="theme-color" content="#0f2942">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #08192a;
+      --canvas-2: #173754;
+      --panel: rgba(15, 40, 64, 0.9);
+      --paper: #f6efe2;
+      --paper-2: #fff8ee;
+      --ink: #12263a;
+      --ink-soft: #4f6275;
+      --line: #d7c7ae;
+      --line-strong: #c6b08b;
+      --light: #dce6f0;
+      --accent: #da6b2d;
+      --teal: #2d7a6d;
+      --gold: #f0bf4d;
+      --shadow: 0 22px 60px rgba(3, 12, 23, 0.35);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at top left, rgba(240, 191, 77, 0.14), transparent 28%),
+        radial-gradient(circle at 85% 15%, rgba(45, 122, 109, 0.18), transparent 30%),
+        linear-gradient(180deg, var(--canvas) 0%, #102741 54%, var(--canvas-2) 100%);
+      color: var(--light);
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    #app {
+      min-height: 100vh;
+      position: relative;
+      z-index: 1;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 20px;
+      padding: 18px 22px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      background: rgba(10, 26, 42, 0.72);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(240, 191, 77, 0.85), rgba(218, 107, 45, 0.88));
+      color: #1a1409;
+      display: grid;
+      place-items: center;
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .eyebrow {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(220, 230, 240, 0.72);
+    }
+
+    .brand-copy h1 {
+      margin: 0;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.35rem, 2.1vw, 2rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-copy p {
+      margin: 6px 0 0;
+      color: rgba(220, 230, 240, 0.72);
+      max-width: 46rem;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .workspace {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: 320px minmax(0, 1fr) 340px;
+      align-items: start;
+      transition: grid-template-columns 180ms ease;
+    }
+
+    .workspace.sidebar-closed {
+      grid-template-columns: 0 minmax(0, 1fr) 340px;
+    }
+
+    .workspace.notes-closed {
+      grid-template-columns: 320px minmax(0, 1fr) 0;
+    }
+
+    .workspace.sidebar-closed.notes-closed {
+      grid-template-columns: 0 minmax(0, 1fr) 0;
+    }
+
+    .sidebar,
+    .notes-panel {
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      overflow: hidden;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .workspace.sidebar-closed .sidebar {
+      opacity: 0;
+      transform: translateX(-18px);
+      pointer-events: none;
+    }
+
+    .workspace.notes-closed .notes-panel {
+      opacity: 0;
+      transform: translateX(18px);
+      pointer-events: none;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100vh - 120px);
+      max-height: calc(100vh - 24px);
+    }
+
+    .sidebar-head,
+    .sidebar-search,
+    .notes-head,
+    .notes-meta {
+      padding: 20px 22px;
+    }
+
+    .sidebar-head {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .sidebar-head h2,
+    .notes-head h2 {
+      margin: 0;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.4rem;
+      line-height: 1.08;
+    }
+
+    .sidebar-head p,
+    .notes-head p,
+    .notes-meta p {
+      margin: 10px 0 0;
+      color: rgba(220, 230, 240, 0.72);
+      line-height: 1.5;
+    }
+
+    .sidebar-search {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .field-label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(220, 230, 240, 0.66);
+    }
+
+    .search-input,
+    .goal-input,
+    .notes-area,
+    .paper-area {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      background: rgba(6, 16, 26, 0.36);
+      color: var(--light);
+      padding: 14px 16px;
+      outline: none;
+      transition: border-color 150ms ease, background 150ms ease;
+    }
+
+    .goal-input,
+    .paper-area {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.62);
+      border-color: rgba(18, 38, 58, 0.12);
+    }
+
+    .paper-area {
+      min-height: 180px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .notes-area {
+      min-height: 340px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .search-input:focus,
+    .goal-input:focus,
+    .notes-area:focus,
+    .paper-area:focus {
+      border-color: rgba(240, 191, 77, 0.72);
+      background: rgba(6, 16, 26, 0.5);
+    }
+
+    .goal-input:focus,
+    .paper-area:focus {
+      background: rgba(255, 255, 255, 0.86);
+    }
+
+    .sidebar-summary {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .summary-card {
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .summary-card strong {
+      display: block;
+      font-size: 1.2rem;
+      margin-top: 6px;
+    }
+
+    .module-list {
+      padding: 14px 16px 18px;
+      overflow: auto;
+      display: grid;
+      gap: 10px;
+    }
+
+    .module-button {
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: 20px;
+      background: transparent;
+      color: inherit;
+      padding: 14px 14px 14px 16px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+      align-items: start;
+      text-align: left;
+      cursor: pointer;
+      transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+    }
+
+    .module-button:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .module-button.active {
+      background: linear-gradient(135deg, rgba(218, 107, 45, 0.18), rgba(240, 191, 77, 0.08));
+      border-color: rgba(240, 191, 77, 0.28);
+    }
+
+    .module-code {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 54px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.07);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .module-title {
+      display: block;
+      font-weight: 600;
+      line-height: 1.35;
+      margin-bottom: 5px;
+    }
+
+    .module-meta {
+      display: block;
+      font-size: 0.84rem;
+      color: rgba(220, 230, 240, 0.68);
+    }
+
+    .module-flags {
+      display: grid;
+      gap: 6px;
+      justify-items: end;
+    }
+
+    .flag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .flag.complete {
+      background: rgba(45, 122, 109, 0.18);
+      color: #b4f0e0;
+    }
+
+    .flag.lab {
+      background: rgba(240, 191, 77, 0.18);
+      color: #ffe3a4;
+    }
+
+    .flag.note {
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(220, 230, 240, 0.8);
+    }
+
+    .reader {
+      min-width: 0;
+    }
+
+    .reader-scroll {
+      min-height: calc(100vh - 120px);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, rgba(255, 248, 238, 0.98), rgba(246, 239, 226, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow: var(--shadow);
+      color: var(--ink);
+      overflow: hidden;
+    }
+
+    .reader-inner {
+      padding: 28px;
+    }
+
+    .hero-grid,
+    .module-grid,
+    .track-grid,
+    .stat-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .stat-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-bottom: 16px;
+    }
+
+    .track-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .module-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 18px;
+    }
+
+    .card,
+    .module-hero,
+    .callout {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.56);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    .card {
+      padding: 22px;
+    }
+
+    .card.wide {
+      grid-column: 1 / -1;
+    }
+
+    .stat-card {
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.44));
+      border: 1px solid var(--line);
+      border-radius: 20px;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 2rem;
+      line-height: 1;
+      margin-top: 6px;
+    }
+
+    .stat-card span,
+    .card p,
+    .card li,
+    .module-hero p,
+    .module-hero li,
+    .callout p,
+    .callout li,
+    .table-wrap td,
+    .table-wrap th {
+      color: var(--ink-soft);
+    }
+
+    .card h3,
+    .module-hero h2,
+    .callout h3 {
+      margin: 0;
+      font-family: "Fraunces", Georgia, serif;
+      color: var(--ink);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+    }
+
+    .module-hero {
+      padding: 24px;
+      background: linear-gradient(135deg, rgba(255, 248, 238, 0.98), rgba(244, 231, 210, 0.92));
+    }
+
+    .module-hero .lede {
+      margin: 14px 0 0;
+      font-size: 1.08rem;
+      line-height: 1.7;
+      max-width: 52rem;
+    }
+
+    .chip-row,
+    .action-row,
+    .footer-nav,
+    .quick-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip-row {
+      margin: 18px 0 0;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(18, 38, 58, 0.06);
+      border: 1px solid rgba(18, 38, 58, 0.12);
+      color: var(--ink);
+      font-size: 0.83rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .action-row {
+      margin-top: 20px;
+    }
+
+    .button {
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: transform 150ms ease, background 150ms ease, border-color 150ms ease;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+    }
+
+    .button.primary {
+      background: var(--accent);
+      color: #fff6ef;
+    }
+
+    .button.secondary {
+      background: rgba(18, 38, 58, 0.08);
+      color: var(--ink);
+      border-color: rgba(18, 38, 58, 0.14);
+    }
+
+    .button.ghost {
+      background: transparent;
+      color: var(--ink);
+      border-color: rgba(18, 38, 58, 0.14);
+    }
+
+    .button.success {
+      background: rgba(45, 122, 109, 0.14);
+      color: #1b5c50;
+      border-color: rgba(45, 122, 109, 0.22);
+    }
+
+    .button.warning {
+      background: rgba(240, 191, 77, 0.16);
+      color: #7a5c12;
+      border-color: rgba(240, 191, 77, 0.24);
+    }
+
+    .pill-button {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--light);
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: background 150ms ease, border-color 150ms ease;
+      font-weight: 600;
+    }
+
+    .pill-button:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .pill-button strong {
+      font-weight: 700;
+    }
+
+    .list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 10px;
+      line-height: 1.62;
+    }
+
+    .muted {
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+
+    .resource-list,
+    .command-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .resource-link {
+      display: block;
+      text-decoration: none;
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.62);
+      transition: transform 150ms ease, border-color 150ms ease;
+    }
+
+    .resource-link:hover {
+      transform: translateY(-1px);
+      border-color: var(--line-strong);
+    }
+
+    .resource-link strong,
+    .track-card strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .resource-link span,
+    .track-card p {
+      display: block;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+
+    .track-card {
+      padding: 18px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.46);
+    }
+
+    .track-card .progress-line {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .spotlight-grid,
+    .studio-grid,
+    .queue-grid,
+    .queue-summary {
+      display: grid;
+      gap: 14px;
+    }
+
+    .spotlight-grid,
+    .queue-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .studio-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 16px;
+    }
+
+    .queue-summary {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-bottom: 16px;
+    }
+
+    .spotlight-card,
+    .queue-card,
+    .queue-metric {
+      padding: 18px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.48);
+    }
+
+    .spotlight-card h4,
+    .queue-card h4,
+    .queue-metric strong {
+      margin: 0;
+      font-family: "Fraunces", Georgia, serif;
+      color: var(--ink);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .queue-metric strong {
+      display: block;
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+    }
+
+    .spotlight-card p,
+    .queue-card p,
+    .queue-metric span {
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+
+    .spotlight-kicker,
+    .section-label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(18, 38, 58, 0.64);
+    }
+
+    .section-label {
+      margin-top: 18px;
+    }
+
+    .spotlight-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 16px;
+    }
+
+    .spotlight-meta span {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(18, 38, 58, 0.06);
+      border: 1px solid rgba(18, 38, 58, 0.12);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .queue-card-head {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .status-pill.neutral {
+      background: rgba(18, 38, 58, 0.08);
+      color: var(--ink);
+      border: 1px solid rgba(18, 38, 58, 0.12);
+    }
+
+    .status-pill.accent {
+      background: rgba(45, 122, 109, 0.14);
+      color: #1b5c50;
+      border: 1px solid rgba(45, 122, 109, 0.22);
+    }
+
+    .status-pill.success {
+      background: rgba(45, 122, 109, 0.2);
+      color: #145247;
+      border: 1px solid rgba(45, 122, 109, 0.28);
+    }
+
+    .status-pill.warning {
+      background: rgba(240, 191, 77, 0.2);
+      color: #7a5c12;
+      border: 1px solid rgba(240, 191, 77, 0.24);
+    }
+
+    .queue-card.duplicate {
+      border-color: rgba(218, 107, 45, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 0 0 1px rgba(218, 107, 45, 0.08);
+    }
+
+    .queue-issue {
+      margin: 12px 0 0;
+      font-weight: 700;
+      color: #8d4e28;
+    }
+
+    .empty-board {
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px dashed rgba(18, 38, 58, 0.18);
+      color: var(--ink-soft);
+      text-align: center;
+      background: rgba(255, 255, 255, 0.42);
+    }
+
+    .command-card {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .command-card code,
+    .code-block {
+      display: block;
+      overflow-x: auto;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #10233a;
+      color: #f5efe2;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .command-card p {
+      margin: 10px 0 0;
+      line-height: 1.55;
+    }
+
+    .callout {
+      padding: 18px 20px;
+      margin-top: 18px;
+    }
+
+    .callout.warning {
+      background: linear-gradient(135deg, rgba(240, 191, 77, 0.16), rgba(255, 255, 255, 0.54));
+      border-color: rgba(240, 191, 77, 0.42);
+    }
+
+    .action-panel {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+    }
+
+    .goal-field {
+      min-width: 0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .table-wrap table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table-wrap th,
+    .table-wrap td {
+      text-align: left;
+      vertical-align: top;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      line-height: 1.55;
+    }
+
+    .table-wrap th {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .reader-footer {
+      margin-top: 18px;
+      padding: 18px 0 4px;
+      border-top: 1px solid rgba(18, 38, 58, 0.12);
+    }
+
+    .reader-footer p {
+      margin: 0 0 12px;
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+
+    .notes-panel {
+      position: sticky;
+      top: 24px;
+      min-height: calc(100vh - 120px);
+      max-height: calc(100vh - 24px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .notes-head {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .notes-body {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 20px 22px 12px;
+      min-height: 0;
+      flex: 1;
+    }
+
+    .notes-help {
+      margin: 0;
+      color: rgba(220, 230, 240, 0.7);
+      line-height: 1.55;
+    }
+
+    .notes-meta {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: auto;
+    }
+
+    .notes-meta strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .backdrop {
+      display: none;
+    }
+
+    .empty-state {
+      padding: 20px;
+      border: 1px dashed rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      text-align: center;
+      color: rgba(220, 230, 240, 0.7);
+    }
+
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 60;
+      min-width: 220px;
+      max-width: 360px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(9, 21, 34, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--light);
+      box-shadow: var(--shadow);
+    }
+
+    .toast.success {
+      border-color: rgba(45, 122, 109, 0.38);
+    }
+
+    .toast.warning {
+      border-color: rgba(240, 191, 77, 0.4);
+    }
+
+    @media (max-width: 1320px) {
+      .track-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .spotlight-grid,
+      .queue-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1180px) {
+      .workspace,
+      .workspace.sidebar-closed,
+      .workspace.notes-closed,
+      .workspace.sidebar-closed.notes-closed {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .sidebar,
+      .notes-panel {
+        position: fixed;
+        top: 94px;
+        z-index: 40;
+        max-height: calc(100vh - 118px);
+        min-height: unset;
+        width: min(360px, calc(100vw - 48px));
+      }
+
+      .sidebar {
+        left: 24px;
+        transform: translateX(-110%);
+      }
+
+      .notes-panel {
+        right: 24px;
+        transform: translateX(110%);
+      }
+
+      .workspace.sidebar-open .sidebar {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateX(0);
+      }
+
+      .workspace.notes-open .notes-panel {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateX(0);
+      }
+
+      .workspace.sidebar-closed .sidebar,
+      .workspace.notes-closed .notes-panel {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .backdrop.show {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 30;
+        background: rgba(6, 12, 22, 0.62);
+      }
+
+      .topbar {
+        position: sticky;
+        top: 16px;
+        z-index: 45;
+      }
+
+      .reader-scroll {
+        min-height: auto;
+      }
+
+      .notes-area {
+        min-height: 220px;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .app-shell {
+        padding: 16px;
+      }
+
+      .topbar {
+        padding: 16px 18px;
+      }
+
+      .stat-grid,
+      .module-grid,
+      .action-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .reader-inner {
+        padding: 20px;
+      }
+
+      .studio-grid,
+      .queue-summary {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .topbar-left {
+        align-items: flex-start;
+      }
+
+      .brand-mark {
+        width: 46px;
+        height: 46px;
+      }
+
+      .topbar-actions {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .track-grid,
+      .stat-grid,
+      .module-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .spotlight-grid,
+      .queue-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar,
+      .notes-panel {
+        top: 86px;
+        width: calc(100vw - 32px);
+        left: 16px;
+        right: 16px;
+      }
+
+      .notes-panel {
+        transform: translateY(110%);
+      }
+
+      .workspace.notes-open .notes-panel {
+        transform: translateY(0);
+      }
+
+      .sidebar {
+        transform: translateX(-110%);
+      }
+
+      .pill-button,
+      .button {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <input id="import-input" type="file" accept="application/json" hidden>
+  <script>
+    const APP_VERSION = "2026.07";
+    const STORAGE_KEY = "copilotMasteryStudioState";
+
+    const trackDescriptions = {
+      Foundation: "How Copilot work should feel in VS Code before you automate anything.",
+      Environment: "Settings, extensions, profiles, and trust decisions that shape the room Copilot works in.",
+      Customization: "Instructions, prompts, skills, and agents that reduce repeated prompting.",
+      Tooling: "External capability through MCP, plus least-privilege governance.",
+      Workflow: "Tasks, browser validation, and repair loops that keep momentum high.",
+      Practicum: "A living workbook that ties modules to real repos, cleanup passes, and measured improvement.",
+      Foundations: "GitHub, Docker, frameworks, and model literacy that keep AI work grounded.",
+      Portability: "Profiles, Settings Sync, and what actually travels between machines.",
+      Research: "Learning from the docs repo, the product repo, and community exemplars.",
+      Platform: "When to stay in markdown surfaces and when to move into code or extensions.",
+      Delivery: "Static hosting, offline behavior, and the real options for data sync.",
+      Assessment: "Evidence, portfolio pieces, and a capstone that proves mastery."
+    };
+
+    const workbookPrompts = [
+      "What real repo or initiative is this module attached to right now?",
+      "What repeated prompt, setup issue, or validation gap should become a durable asset after this lab?",
+      "What evidence will prove the repo actually improved: cleaner diffs, fewer repeated prompts, faster fixes, or safer deployment?",
+      "What belongs in a module note, what belongs in the shared workbench, and what should graduate into a prompt, instruction, task, or profile?"
+    ];
+
+    const companionGuides = [
+      {
+        label: "VS Code environment playbook",
+        url: "./deep-dives/vscode-environment-playbook.html",
+        note: "Settings, profiles, extensions, and trust boundaries for a cleaner daily loop."
+      },
+      {
+        label: "Foundations stack guide",
+        url: "./deep-dives/foundations-stack-guide.html",
+        note: "GitHub, Docker, frameworks, and model awareness in one compact map."
+      },
+      {
+        label: "Workflow pattern atlas",
+        url: "./deep-dives/workflow-patterns.html",
+        note: "Common vibe-coding loops captured as concrete diagrams and checklists."
+      },
+      {
+        label: "Project workbook",
+        url: "./deep-dives/project-workbook.html",
+        note: "A notebook-style template for turning existing repos into practice labs."
+      },
+      {
+        label: "Subagent studio playbook",
+        url: "./deep-dives/subagent-studio.html",
+        note: "The research -> design -> review workflow for improving HTML artifacts with custom agents."
+      },
+      {
+        label: "Before / after upgrade report",
+        url: "./readme-before-after.html",
+        note: "A visual record of what changed in this studio and why the new workflow exists."
+      }
+    ];
+
+    const subagentAssets = [
+      {
+        label: "Subagent studio playbook",
+        url: "./deep-dives/subagent-studio.html",
+        note: "The local guide for the research -> design -> review -> evidence loop."
+      },
+      {
+        label: "Improvement workflow prompt",
+        url: "./.github/prompts/improve-learning-artifact.prompt.md",
+        note: "The entry point for running the improvement cycle in VS Code Copilot."
+      },
+      {
+        label: "Studio orchestrator agent",
+        url: "./.github/agents/studio-orchestrator.agent.md",
+        note: "Coordinates the researcher, designer, and reviewer subagents."
+      },
+      {
+        label: "Before / after report",
+        url: "./readme-before-after.html",
+        note: "Evidence that the workflow produced a concrete upgrade, not just a plan."
+      }
+    ];
+
+    const subagentFlow = [
+      "Researcher scans the target HTML, sibling guides, official docs, and GitHub exemplars before any edits happen.",
+      "Designer makes the smallest focused HTML/CSS/JS changes that improve navigation, content clarity, or practical workflow support.",
+      "Reviewer runs the adversarial feedback loop: navigation, accessibility, localStorage safety, and evidence quality before the work is considered done.",
+      "The cycle ends with a visible artifact: a before / after page, a companion guide, or a reusable prompt that survives the chat session."
+    ];
+
+    const subagentPrinciples = [
+      "Stay VS Code-native first. This project is local, file-centric, and benefits more from tool restrictions and handoffs than from remote runtime infrastructure.",
+      "Use the reviewer as the adversarial feedback loop from the interactive-artifact note: build, critique, tighten, then publish the evidence.",
+      "Treat the queue, workbench, and notes as a ROM / RAM / HDD model: durable assets, active scratchpad, and lesson-local memory living in one artifact."
+    ];
+
+    const hybridUpgradeSignals = [
+      "Move to LangGraph or deepagents only when you need long-running background jobs, cancellation, or live job tracking IDs.",
+      "A hybrid model makes sense when research and implementation must run in parallel or when workers need different compute and tool profiles.",
+      "If the workflow still fits in one repo, one browser page, and one improvement cycle, custom agents plus prompt files are the simpler and safer default."
+    ];
+
+    const externalAgentReferences = [
+      {
+        label: "VS Code custom agents docs",
+        url: "https://code.visualstudio.com/docs/copilot/customization/custom-agents",
+        note: "The canonical reference for .agent.md files, tool lists, handoffs, and subagent availability in VS Code."
+      },
+      {
+        label: "GitHub custom agents docs",
+        url: "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/create-custom-agents",
+        note: "Useful when you want the same agent profile ideas to travel beyond the editor into GitHub-hosted Copilot surfaces."
+      },
+      {
+        label: "Agentic Platform Engineering",
+        url: "https://github.com/microsoftgbb/agentic-platform-engineering",
+        note: "A practical repo showing chained prompts, custom agents, and event-driven Copilot workflows."
+      },
+      {
+        label: "LangChain async subagents",
+        url: "https://github.com/langchain-ai/async-deep-agents",
+        note: "The upgrade path when you need background execution, cancellation, and tracked subagent jobs."
+      }
+    ];
+
+    const starterProjectQueueItems = [
+      "Learning VS Code Copilot | turn the studio into a repeatable artifact-improvement cockpit | run M04 skills-agents and validate the review loop | active",
+      "Extension cleanup sandbox | reduce architecture drift and repeated cleanup prompts | run M03 instructions-prompts for repo rules | active",
+      "Agent handoff lab | tighten agent descriptions, handoffs, and reviewer policy | run M04 skills-agents with an agent-file review pass | review",
+      "Extraction pipeline drill | harden extraction flow and failure handling | run M05 MCP servers and M06 automation loops | active",
+      "Transcript workflow demo | simplify transcript processing and delivery evidence | run M06 automation loops with one reproducible task | queued",
+      "Pattern library notebook | document the MCP and agent patterns worth reusing | run M09 repo research and pattern extraction | queued",
+      "Artifact refresh pass | improve a secondary HTML surface with the new subagent workflow | run M07 browser validation and visual QA | queued",
+      "Integration planning sketch | map state, sync, and integration boundaries before more features | run M10 platform literacy and M11 delivery strategy | queued"
+    ];
+
+    const modules = [
+      {
+        id: "program-charter",
+        code: "M01",
+        title: "Program Charter and Mastery Model",
+        track: "Foundation",
+        stage: "Orientation",
+        duration: "45 min",
+        premise: "You are not building a pile of prompts. You are building a professional operating system for working with Copilot in VS Code.",
+        focusPoints: [
+          "Treat Copilot as part of a full stack: editor ergonomics, context strategy, reusable instructions, tools, validation, and evidence capture.",
+          "Mastery means you can turn a vague goal into a reproducible workflow with fewer prompts and better checks.",
+          "Every module should leave behind an artifact you can reuse in a real repository or user profile."
+        ],
+        officialFacts: [
+          "VS Code now treats prompts, instructions, agents, skills, hooks, and MCP servers as first-class customization surfaces in the Agent Customizations editor.",
+          "Workspace customizations live with the repo; user customizations live in your profile and can move across machines when Settings Sync is enabled.",
+          "The original artifact failed because it used React imports and JSX in a lone <code>.html</code> file with no runtime, no HTML shell, and no build chain."
+        ],
+        labs: [
+          "Write a one-sentence definition of what 'mastering Copilot in VS Code' means for your work.",
+          "List the three repos, clients, or products this curriculum should improve first.",
+          "Pick one workflow you want to convert from ad hoc prompting into a reusable system within the first week."
+        ],
+        artifacts: [
+          "A mastery statement in your notes.",
+          "A shortlist of target repos or workstreams.",
+          "A weekly cadence: learn, build, review, capture."
+        ],
+        docs: [
+          {
+            label: "VS Code Copilot customization overview",
+            url: "https://code.visualstudio.com/docs/copilot/customization/overview",
+            note: "Memorize the taxonomy before you optimize anything."
+          },
+          {
+            label: "Microsoft Learn: personalize your remote workflow",
+            url: "https://learn.microsoft.com/training/modules/personalize-remote-development-workflow/",
+            note: "Strong grounding for profiles, Settings Sync, and portable environments."
+          }
+        ],
+        repos: [
+          {
+            label: "github/awesome-copilot",
+            url: "https://github.com/github/awesome-copilot",
+            note: "The fastest way to survey the ecosystem of prompts, agents, MCP, and examples."
+          },
+          {
+            label: "microsoft/vscode-docs",
+            url: "https://github.com/microsoft/vscode-docs",
+            note: "Canonical source for the file locations, sync behavior, and feature descriptions this curriculum depends on."
+          }
+        ],
+        commands: [
+          {
+            command: "Chat: Open Customizations",
+            note: "Use this as the control room for prompts, instructions, skills, agents, hooks, and MCP."
+          }
+        ],
+        extraHtml: `
+          <h3>30 / 60 / 90 day framing</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Window</th>
+                  <th>Primary objective</th>
+                  <th>Evidence</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>First 30 days</td>
+                  <td>Stop repeating yourself. Create a clean instruction stack and your first reusable prompts.</td>
+                  <td>A repo-level instruction file, one file-scoped instruction, and two reusable prompts.</td>
+                </tr>
+                <tr>
+                  <td>Days 31-60</td>
+                  <td>Automate the high-friction loops. Add tasks, one skill, one MCP server, and browser-based validation.</td>
+                  <td>A working workflow that moves from prompt to validation with less manual copy/paste.</td>
+                </tr>
+                <tr>
+                  <td>Days 61-90</td>
+                  <td>Package the system so it survives device changes, new repos, and teammates.</td>
+                  <td>A portable profile, synced user customizations, and a published curriculum artifact or reference repo.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      },
+      {
+        id: "copilot-operating-model",
+        code: "M02",
+        title: "The Copilot Operating Model",
+        track: "Foundation",
+        stage: "Operator",
+        duration: "75 min",
+        premise: "Before you create more files, understand the loop: choose the right mode, bring the smallest useful context, validate fast, and capture what repeats.",
+        focusPoints: [
+          "Use plain chat when you want fast reasoning, prompt files when the request repeats, and agent mode when you want tool execution or orchestration.",
+          "Prefer narrow context over mega-prompts. Good orchestration beats raw token volume.",
+          "When comparing models, hold instructions and context constant so you are evaluating the model, not your prompt drift."
+        ],
+        officialFacts: [
+          "Prompt files are standalone Markdown requests that you invoke manually in chat rather than auto-attached guidance.",
+          "Prompt files can specify <code>agent</code>, <code>model</code>, and <code>tools</code> in frontmatter.",
+          "VS Code guidance explicitly positions prompt files for single focused tasks, while skills and agents take over when you need bundled assets or stronger persona and tool control."
+        ],
+        labs: [
+          "Turn one repeated chat request into a prompt file spec before you implement it.",
+          "Run the same task in regular chat and in agent mode, then note where tool use changes the outcome.",
+          "Create a five-line checklist for what context you bring into every non-trivial Copilot request."
+        ],
+        artifacts: [
+          "A prompt-vs-agent comparison note.",
+          "A context checklist you can keep in your profile or workspace docs.",
+          "A first reusable prompt request that has a clear output format."
+        ],
+        docs: [
+          {
+            label: "Use prompt files in VS Code",
+            url: "https://code.visualstudio.com/docs/copilot/customization/prompt-files",
+            note: "This is the base spec for frontmatter, file locations, and invocation."
+          },
+          {
+            label: "Copilot customization overview",
+            url: "https://code.visualstudio.com/docs/copilot/customization/overview",
+            note: "Use this to keep the broader taxonomy in view while you practice."
+          }
+        ],
+        repos: [
+          {
+            label: "github/copilot-cli-for-beginners",
+            url: "https://github.com/github/copilot-cli-for-beginners",
+            note: "Good course-shaped repo for transferring agent patterns into your own curriculum."
+          },
+          {
+            label: "github/awesome-copilot",
+            url: "https://github.com/github/awesome-copilot",
+            note: "Useful for spotting which workflows are common enough to deserve reusable prompts."
+          }
+        ],
+        commands: [
+          {
+            command: "Chat: Run Prompt",
+            note: "Run a prompt immediately from the command palette rather than attaching it as generic context."
+          },
+          {
+            command: "Chat: New Prompt File",
+            note: "Create a new workspace or user prompt without leaving VS Code."
+          }
+        ],
+        warning: "Do not pour architecture, testing policy, UI requirements, and deployment policy into one giant message. Use the smallest surface that preserves the rules you actually need.",
+        extraHtml: `
+          <h3>Fast request rubric</h3>
+          <ul class="list">
+            <li>State the outcome first, not the implementation guess.</li>
+            <li>Name the files or repo slice that actually matter.</li>
+            <li>Say what evidence counts as success: tests, screenshots, docs, or a runnable change.</li>
+            <li>Capture repeated instructions into files instead of rewriting them in chat.</li>
+          </ul>
+        `
+      },
+      {
+        id: "instructions-prompts",
+        code: "M03",
+        title: "Instructions and Prompt Files",
+        track: "Customization",
+        stage: "Operator+",
+        duration: "90 min",
+        premise: "This is the highest leverage layer. Good instructions reduce repetition; good prompt files turn recurring conversations into reusable operations.",
+        focusPoints: [
+          "Choose one repo-wide source of truth for always-on guidance, then keep file-scoped rules separate and precise.",
+          "Use <code>applyTo</code> only where the rule truly belongs. Broad rules waste context and confuse the agent.",
+          "Keep prompt files task-shaped: clear outcome, tight scope, explicit format, and only the tools the task actually needs."
+        ],
+        officialFacts: [
+          "Workspace prompt files live in <code>.github/prompts</code>; user prompt files live in your profile and can be reused across workspaces.",
+          "User prompt files and user instructions files sync across devices through Settings Sync when <strong>Prompts and Instructions</strong> is enabled.",
+          "File-specific instruction files support frontmatter such as <code>description</code>, <code>name</code>, and <code>applyTo</code> so they can be discovered automatically or attached by file match."
+        ],
+        labs: [
+          "Create either <code>.github/copilot-instructions.md</code> or <code>AGENTS.md</code> for one real repo. Keep it concise and specific.",
+          "Create one <code>.instructions.md</code> file for a real file family like <code>**/*.ts</code> or <code>**/*.md</code>.",
+          "Create one prompt file that encodes a recurring workflow such as review, summarization, or release-note drafting."
+        ],
+        artifacts: [
+          "A repo instruction stack with one always-on layer and one file-scoped layer.",
+          "A personal prompt library starter set.",
+          "A naming convention for prompts and instructions so discovery stays sane."
+        ],
+        docs: [
+          {
+            label: "Use custom instructions in VS Code",
+            url: "https://code.visualstudio.com/docs/copilot/customization/custom-instructions",
+            note: "Read this for workspace, user, organization, and sync behavior."
+          },
+          {
+            label: "Use prompt files in VS Code",
+            url: "https://code.visualstudio.com/docs/copilot/customization/prompt-files",
+            note: "Read this for locations, frontmatter, tool priority, and sync behavior."
+          }
+        ],
+        repos: [
+          {
+            label: "microsoft/vscode built-in customization references",
+            url: "https://github.com/microsoft/vscode/tree/main/extensions/copilot/assets/prompts/skills/agent-customization",
+            note: "First-party reference material for prompts, instructions, agents, hooks, and skills."
+          },
+          {
+            label: "microsoft/vscode skill templates",
+            url: "https://github.com/microsoft/vscode/tree/main/extensions/copilot/assets/prompts/skills",
+            note: "Good place to learn how product teams structure reusable guidance."
+          }
+        ],
+        commands: [
+          {
+            command: "Chat: New Instructions File",
+            note: "Create workspace or user instruction files without hunting for directories manually."
+          },
+          {
+            command: "Chat: New Prompt File",
+            note: "Use this to place prompts in either your workspace or your user profile."
+          },
+          {
+            command: "Settings Sync: Configure",
+            note: "Turn on Prompts and Instructions if you want your personal prompt library on every machine."
+          }
+        ],
+        extraHtml: `
+          <h3>Two templates worth internalizing</h3>
+          <pre class="code-block"><code>---
+description: "Review TypeScript API changes"
+applyTo: "**/*.ts"
+---
+Call out breaking changes first.
+Prefer file references over vague summaries.
+
+---
+description: "Prepare release notes from changed files"
+agent: "agent"
+tools: ["search", "read_file"]
+---
+Summarize the functional changes.
+Group notes by user-facing area.
+          </code></pre>
+        `
+      },
+      {
+        id: "skills-agents",
+        code: "M04",
+        title: "Skills, Agents, and Handoffs",
+        track: "Customization",
+        stage: "Workflow Builder",
+        duration: "90 min",
+        premise: "Prompt files are not the end state. Once the workflow becomes multi-step, you need the right abstraction: skill, custom agent, or a handoff between modes.",
+        focusPoints: [
+          "Use skills for portable domain workflows with bundled references, scripts, and decision logic.",
+          "Use custom agents when you need a persistent persona, tool restrictions, or guided transitions between phases of work.",
+          "Design handoffs so the next step is obvious: plan to implement, inspect to remediate, or research to decide."
+        ],
+        officialFacts: [
+          "Skills live in folders like <code>.github/skills/&lt;name&gt;/SKILL.md</code> and are discovered on demand based on their descriptions.",
+          "Internally, VS Code validates skill metadata and uses discovery logic that rewards clear names and strong descriptions rather than vague prose.",
+          "Prompt files can reference custom agents, and tool lists are resolved by priority: tools in the prompt file first, then the agent, then the default agent tool set."
+        ],
+        labs: [
+          "Create one skill from a workflow you repeat more than once a week.",
+          "Create one custom agent that restricts itself to the minimum tools needed for that workflow.",
+          "Design one handoff between planning and implementation or between analysis and remediation."
+        ],
+        artifacts: [
+          "One working skill folder.",
+          "One custom agent definition with a clear tool policy.",
+          "A handoff plan that reduces mode switching friction."
+        ],
+        docs: [
+          {
+            label: "Use agent skills in VS Code",
+            url: "https://code.visualstudio.com/docs/copilot/customization/agent-skills",
+            note: "The official explanation of when a skill is the right primitive."
+          },
+          {
+            label: "Use custom agents in VS Code",
+            url: "https://code.visualstudio.com/docs/copilot/customization/custom-agents",
+            note: "Use this to understand persona, tools, and handoffs."
+          }
+        ],
+        repos: [
+          {
+            label: "microsoft/vscode built-in create-skill assets",
+            url: "https://github.com/microsoft/vscode/tree/main/extensions/copilot/assets/prompts/skills/create-skill",
+            note: "First-party examples of how VS Code itself teaches the feature."
+          },
+          {
+            label: "github/copilot-cli-for-beginners",
+            url: "https://github.com/github/copilot-cli-for-beginners",
+            note: "Useful for seeing course-like progression from simple prompts into reusable workflows."
+          }
+        ],
+        commands: [
+          {
+            command: "Chat: Open Customizations",
+            note: "Use the Skills and Agents tabs as the main authoring surface when you are learning the taxonomy."
+          }
+        ],
+        extraHtml: `
+          <h3>Decision matrix</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Primitive</th>
+                  <th>Use it when</th>
+                  <th>Do not use it when</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Prompt file</td>
+                  <td>The task is single-shot and the input/output format is stable.</td>
+                  <td>You need bundled references, branching logic, or a persistent persona.</td>
+                </tr>
+                <tr>
+                  <td>Skill</td>
+                  <td>The workflow is multi-step and should carry its own references or assets.</td>
+                  <td>You mostly need tool restrictions or a branded agent identity.</td>
+                </tr>
+                <tr>
+                  <td>Custom agent</td>
+                  <td>You want a durable persona with explicit tools and handoffs.</td>
+                  <td>The behavior is just a one-off reusable request. Use a prompt instead.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      },
+      {
+        id: "mcp-tooling",
+        code: "M05",
+        title: "MCP Servers and Tool Governance",
+        track: "Tooling",
+        stage: "Workflow Builder",
+        duration: "90 min",
+        premise: "MCP is where Copilot stops being a text-only assistant and starts acting on live systems. That power is useful only if you control scope and trust.",
+        focusPoints: [
+          "Start with read-only or narrowly scoped servers whenever possible, then expand permissions only when the workflow proves its value.",
+          "Separate hosted and local servers by risk, not by novelty. Hosted is easier; local gives you tighter control.",
+          "Treat tool access as policy: who can use it, what it can touch, and what evidence you need after each action."
+        ],
+        officialFacts: [
+          "VS Code can synchronize MCP server configuration across devices when <strong>MCP Servers</strong> is enabled in Settings Sync.",
+          "GitHub's official remote MCP server for Copilot-compatible hosts is served from <code>https://api.githubcopilot.com/mcp/</code>.",
+          "The remote GitHub MCP server exposes multiple toolsets, including repositories, issues, actions, users, discussions, and Copilot-specific operations; some hosts can also render MCP Apps UIs for issue and pull request creation."
+        ],
+        labs: [
+          "Install the GitHub MCP server in a read-only or least-privilege mode first.",
+          "Use one MCP-backed workflow such as repository inspection, workflow run analysis, or issue lookup.",
+          "Write a one-page policy for what scopes, servers, and approval steps you will allow in your personal environment."
+        ],
+        artifacts: [
+          "One working MCP configuration.",
+          "A least-privilege tool policy.",
+          "A note showing which workflows are worth MCP and which are still better as plain prompts."
+        ],
+        docs: [
+          {
+            label: "Add and manage MCP servers in VS Code",
+            url: "https://code.visualstudio.com/docs/copilot/customization/mcp-servers",
+            note: "The core VS Code guide for registration, management, and sync."
+          }
+        ],
+        repos: [
+          {
+            label: "github/github-mcp-server",
+            url: "https://github.com/github/github-mcp-server",
+            note: "Official GitHub MCP server with both hosted and local options plus a huge tool catalog."
+          },
+          {
+            label: "skills/integrate-mcp-with-copilot",
+            url: "https://github.com/skills/integrate-mcp-with-copilot",
+            note: "Short course repo focused on using MCP servers with GitHub Copilot."
+          }
+        ],
+        commands: [
+          {
+            command: "Settings Sync: Configure",
+            note: "Enable MCP Servers if you want the same tool connections on every machine."
+          }
+        ],
+        warning: "Do not jump straight to broad PAT scopes or write-capable servers because the demo looks impressive. Read-only insight is usually enough to prove the workflow first.",
+        extraHtml: `
+          <h3>Least-privilege starter checklist</h3>
+          <ul class="list">
+            <li>Prefer OAuth or secret prompts over hard-coded tokens.</li>
+            <li>Start with read-only server variants where available.</li>
+            <li>Record the exact workflows that justify additional scopes such as <code>repo</code> or <code>workflow</code>.</li>
+            <li>Keep a written list of which servers are allowed to write, delete, or trigger automation.</li>
+          </ul>
+        `
+      },
+      {
+        id: "automation-loops",
+        code: "M06",
+        title: "Automation Loops with Tasks and Terminal",
+        track: "Workflow",
+        stage: "Workflow Builder",
+        duration: "75 min",
+        premise: "The biggest productivity gain is not raw generation speed. It is closing the loop between code, commands, failures, and fixes without leaving the editor.",
+        focusPoints: [
+          "Turn recurring terminal work into named tasks with stable inputs and outputs.",
+          "Use problem matchers so failures land in the Problems view instead of in a dead terminal scrollback.",
+          "Document which commands the agent is allowed to run automatically and which require explicit approval."
+        ],
+        officialFacts: [
+          "Settings Sync supports User tasks, which makes your personal automation layer portable across machines.",
+          "Profiles also include tasks, which makes them a good fit for packaging workflow-specific environments.",
+          "Problem matchers convert raw command output into structured diagnostics, which is the difference between a command log and an actionable feedback loop."
+        ],
+        labs: [
+          "Create one task for a real build, test, or export step you currently run by hand.",
+          "Add or adapt a problem matcher so failures appear as editor-native diagnostics.",
+          "Write a short approval policy for terminal commands in your main repo or profile notes."
+        ],
+        artifacts: [
+          "One reusable task definition.",
+          "One problem matcher-backed repair loop.",
+          "A terminal policy that balances speed with safety."
+        ],
+        docs: [
+          {
+            label: "VS Code tasks",
+            url: "https://code.visualstudio.com/docs/editor/tasks",
+            note: "The source of truth for task configuration and problem matchers."
+          },
+          {
+            label: "Settings Sync",
+            url: "https://code.visualstudio.com/docs/configure/settings-sync",
+            note: "Use this to make your user tasks portable."
+          }
+        ],
+        repos: [
+          {
+            label: "microsoft/vscode",
+            url: "https://github.com/microsoft/vscode",
+            note: "Useful as a large reference repo for task-driven, test-driven workflows and product-grade repair loops."
+          }
+        ],
+        commands: [
+          {
+            command: "Tasks: Configure Task",
+            note: "Create a task from a detected or custom command."
+          },
+          {
+            command: "Tasks: Run Task",
+            note: "Make repeatable workflows discoverable and named."
+          },
+          {
+            command: "Preferences: Open User Tasks",
+            note: "Keep personal automation separate from repo automation when appropriate."
+          }
+        ],
+        extraHtml: `
+          <h3>Loop design pattern</h3>
+          <ol class="list">
+            <li>Name the task and make the command deterministic.</li>
+            <li>Attach a matcher so the editor understands the failure surface.</li>
+            <li>Let Copilot inspect the structured diagnostics instead of re-pasting the same stack trace into chat.</li>
+            <li>Capture the workflow into instructions or prompts once it repeats.</li>
+          </ol>
+        `
+      },
+      {
+        id: "browser-validation",
+        code: "M07",
+        title: "Browser Validation and Visual QA",
+        track: "Workflow",
+        stage: "Context Architect",
+        duration: "60 min",
+        premise: "If the task is visual, text-only reasoning is not enough. Mature Copilot workflows use browser-aware tools, structured UI feedback, and explicit validation checkpoints.",
+        focusPoints: [
+          "Use browser-capable tools only when the UI state actually matters; do not pay the complexity tax when a code read is enough.",
+          "Treat visual validation as evidence collection: route, action, observed result, fix, retest.",
+          "Prefer structured feedback such as accessibility trees, form states, or focused screenshots over vague 'looks broken' comments."
+        ],
+        officialFacts: [
+          "GitHub's MCP server already uses MCP Apps to render interactive issue and pull request forms in supported hosts, which is a concrete example of UI-first agent tooling.",
+          "The VS Code repo itself includes prompt and customization examples tied to browser automation and Playwright-style workflows, so visual validation is part of the first-party learning surface.",
+          "Browser validation belongs after the code change and before the final summary. It is a verification surface, not a substitute for reasoning."
+        ],
+        labs: [
+          "Run a local app or static page and ask the agent to verify one concrete user flow.",
+          "Capture one defect as a structured note: route, expected behavior, actual behavior, and fix.",
+          "Write a short UI validation checklist you can reuse in future prompt files or skills."
+        ],
+        artifacts: [
+          "A UI validation checklist.",
+          "One browser-based QA note tied to a real change.",
+          "A decision rule for when browser automation is justified."
+        ],
+        repos: [
+          {
+            label: "MicrosoftEdge/Demos",
+            url: "https://github.com/MicrosoftEdge/Demos",
+            note: "Useful reference for PWA and front-end validation patterns from Microsoft."
+          },
+          {
+            label: "microsoft/vscode",
+            url: "https://github.com/microsoft/vscode",
+            note: "Inspect prompt and skill assets to see how the product team frames browser and validation workflows."
+          }
+        ],
+        extraHtml: `
+          <h3>Minimal visual QA note format</h3>
+          <pre class="code-block"><code>Route: /settings/profile
+Expectation: Save button stays disabled until changes are made.
+Observed: Button is enabled on initial load.
+Evidence: Browser validation run, reproduced twice.
+Fix: Normalize initial form state and rerun the same check.
+          </code></pre>
+        `
+      },
+      {
+        id: "profiles-sync",
+        code: "M08",
+        title: "Profiles, Settings Sync, and Cross-Device Setup",
+        track: "Portability",
+        stage: "Context Architect",
+        duration: "60 min",
+        premise: "VS Code already solves a meaningful part of portability. You should know exactly what it syncs, what it does not, and where a separate app backend becomes necessary.",
+        focusPoints: [
+          "Use profiles to package a workflow-specific VS Code environment for a repo, language, or delivery scenario.",
+          "Turn on Settings Sync intentionally and choose the resources that actually matter for AI work.",
+          "Separate VS Code customization sync from web-app state sync; they are different problems."
+        ],
+        officialFacts: [
+          "Settings Sync supports Settings, Keyboard shortcuts, User snippets, User tasks, UI State, Extensions, and Profiles.",
+          "User prompt files and user instructions files sync when you enable <strong>Prompts and Instructions</strong> in Settings Sync.",
+          "Profiles sync across machines, MCP server configuration can sync across devices, sign-in supports Microsoft or GitHub accounts, and VS Code does not currently support a custom backend for Settings Sync."
+        ],
+        labs: [
+          "Create a dedicated 'Copilot Builder' or 'Research' profile.",
+          "Enable Settings Sync and verify that Prompts and Instructions, Profiles, and MCP Servers are configured the way you want.",
+          "Open a second machine or web-based VS Code session and verify what actually appears."
+        ],
+        artifacts: [
+          "One profile tailored to AI-heavy development.",
+          "A sync checklist for new devices.",
+          "A note distinguishing VS Code sync from web-app sync."
+        ],
+        docs: [
+          {
+            label: "Settings Sync",
+            url: "https://code.visualstudio.com/docs/configure/settings-sync",
+            note: "Read the synced resource list and the common questions section carefully."
+          },
+          {
+            label: "Profiles in VS Code",
+            url: "https://code.visualstudio.com/docs/configure/profiles",
+            note: "Use this to understand per-workspace profile associations and sharing."
+          },
+          {
+            label: "Microsoft Learn: personalize your remote workflow",
+            url: "https://learn.microsoft.com/training/modules/personalize-remote-development-workflow/",
+            note: "Good structured walkthrough for profiles, sync, and remote/web contexts."
+          }
+        ],
+        commands: [
+          {
+            command: "Backup and Sync Settings...",
+            note: "Turn sync on from the gear or accounts menu."
+          },
+          {
+            command: "Settings Sync: Configure",
+            note: "Make sure Prompts and Instructions, Profiles, and MCP Servers are enabled if those are part of your system."
+          }
+        ],
+        extraHtml: `
+          <h3>What syncs, what does not</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Surface</th>
+                  <th>Handled by VS Code Settings Sync</th>
+                  <th>Needs your own app/backend plan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>User prompt files</td>
+                  <td>Yes, when Prompts and Instructions is enabled.</td>
+                  <td>No.</td>
+                </tr>
+                <tr>
+                  <td>User instruction files</td>
+                  <td>Yes, when Prompts and Instructions is enabled.</td>
+                  <td>No.</td>
+                </tr>
+                <tr>
+                  <td>Profiles</td>
+                  <td>Yes, when Profiles is enabled.</td>
+                  <td>No.</td>
+                </tr>
+                <tr>
+                  <td>MCP configuration</td>
+                  <td>Yes, when MCP Servers is enabled.</td>
+                  <td>No.</td>
+                </tr>
+                <tr>
+                  <td>This curriculum app's notes and progress</td>
+                  <td>No.</td>
+                  <td>Yes. Local storage, export/import, or a real backend.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      },
+      {
+        id: "repo-research",
+        code: "M09",
+        title: "Repo Research and Pattern Extraction",
+        track: "Research",
+        stage: "Context Architect",
+        duration: "90 min",
+        premise: "You will learn faster from first-party repos and well-maintained examples than from generic advice threads. Read the source of the product and the source of the docs.",
+        focusPoints: [
+          "Treat the docs repo as specification and the product repo as implementation evidence.",
+          "Use community repos to discover patterns, but verify file formats and sync behavior against first-party docs.",
+          "Extract small reusable patterns from each repo instead of copying whole systems you do not understand."
+        ],
+        officialFacts: [
+          "The VS Code repo contains built-in skills like <code>create-prompt</code>, <code>create-skill</code>, and <code>agent-customization</code>, which makes it an unusually strong learning surface for Copilot customization.",
+          "The docs repo is the canonical source for prompt files, instructions, agent skills, MCP servers, profiles, and Settings Sync behavior.",
+          "The product repo also exposes internal validation and discovery rules, which helps you understand why some files are found or suggested while others are ignored."
+        ],
+        labs: [
+          "Inspect three repos and capture one pattern from each that you could adopt in your own workflow.",
+          "Compare one first-party example and one community example of the same feature, such as prompt files or MCP configuration.",
+          "Write a short 'pattern library' note that explains what to copy, what to adapt, and what to ignore."
+        ],
+        artifacts: [
+          "A repo reading notebook.",
+          "A curated resource list with your own notes instead of raw links.",
+          "A pattern library for prompts, instructions, skills, and MCP."
+        ],
+        docs: [
+          {
+            label: "Copilot customization overview",
+            url: "https://code.visualstudio.com/docs/copilot/customization/overview",
+            note: "Use it as the control spec while you compare repos."
+          }
+        ],
+        repos: [
+          {
+            label: "microsoft/vscode-docs",
+            url: "https://github.com/microsoft/vscode-docs",
+            note: "Canonical docs source. Use it for behavior, locations, and terminology."
+          },
+          {
+            label: "microsoft/vscode",
+            url: "https://github.com/microsoft/vscode",
+            note: "Canonical product source. Use it for examples, built-in skills, and internal assumptions."
+          },
+          {
+            label: "github/awesome-copilot",
+            url: "https://github.com/github/awesome-copilot",
+            note: "Broad survey repo for ecosystem patterns and tooling references."
+          },
+          {
+            label: "github/copilot-cli-for-beginners",
+            url: "https://github.com/github/copilot-cli-for-beginners",
+            note: "Useful for course structuring and workflow progression."
+          }
+        ]
+      },
+      {
+        id: "platform-literacy",
+        code: "M10",
+        title: "Platform Literacy: Prompt TSX, APIs, and Extensions",
+        track: "Platform",
+        stage: "Platform Builder",
+        duration: "90 min",
+        premise: "The deeper you go, the more important it becomes to know when markdown customizations are enough and when you need code, APIs, or a full extension.",
+        focusPoints: [
+          "Stay in instructions, prompts, skills, or agents until the workflow truly needs custom runtime logic or new UI surfaces.",
+          "Learn <code>@vscode/prompt-tsx</code> if you want to reason about structured prompt composition, token priority, and context pruning.",
+          "Use extension APIs when the workflow requires capabilities that markdown surfaces cannot express cleanly."
+        ],
+        officialFacts: [
+          "The <code>@vscode/prompt-tsx</code> guide shows how VS Code composes prompts with priorities, history, and flexible token budgeting.",
+          "VS Code extensions can synchronize specific global state keys across machines using <code>ExtensionContext.globalState.setKeysForSync</code>.",
+          "Extension samples remain the fastest route to understanding the line between 'customization' and 'product feature'."
+        ],
+        labs: [
+          "Read one prompt-tsx example and summarize what problem it solves better than a raw string prompt.",
+          "Read one extension sample and identify the API boundary it exercises.",
+          "Create a decision note for one real workflow: prompt file vs skill vs agent vs extension vs MCP server."
+        ],
+        artifacts: [
+          "A decision matrix for tooling depth.",
+          "One prompt-tsx reading note.",
+          "One extension-sample reading note."
+        ],
+        docs: [
+          {
+            label: "Craft language model prompts with prompt-tsx",
+            url: "https://code.visualstudio.com/api/extension-guides/ai/prompt-tsx",
+            note: "Use this if you want to understand structured prompt composition at the platform level."
+          },
+          {
+            label: "Extension capabilities: data storage",
+            url: "https://code.visualstudio.com/api/extension-capabilities/common-capabilities#data-storage",
+            note: "This is where syncable extension state is documented."
+          }
+        ],
+        repos: [
+          {
+            label: "microsoft/vscode-extension-samples",
+            url: "https://github.com/microsoft/vscode-extension-samples",
+            note: "Best reference set for deciding whether a workflow deserves an extension."
+          },
+          {
+            label: "microsoft/vscode-prompt-tsx",
+            url: "https://github.com/microsoft/vscode-prompt-tsx",
+            note: "Concrete examples of prompt components, token budgeting, and structure."
+          },
+          {
+            label: "microsoft/vscode",
+            url: "https://github.com/microsoft/vscode",
+            note: "Watch how the product uses prompt composition, validation, and customization discovery internally."
+          }
+        ]
+      },
+      {
+        id: "delivery-strategy",
+        code: "M11",
+        title: "Delivery Strategy: GitHub Pages, Local-First UX, and Sync",
+        track: "Delivery",
+        stage: "Platform Builder",
+        duration: "75 min",
+        premise: "If you want this curriculum accessible on phone and desktop, a static site is the right first deployment target. The open question is not hosting. It is state sync.",
+        focusPoints: [
+          "Ship the reader first as a static experience that loads fast and stores progress locally.",
+          "Use export/import as the first portability bridge while you decide whether real-time sync is worth the cost.",
+          "Add a backend only when the friction of local-first storage starts blocking actual usage."
+        ],
+        officialFacts: [
+          "VS Code Settings Sync does not solve web-app state for this curriculum. It solves editor customizations such as prompts, instructions, profiles, tasks, and extensions.",
+          "This rebuild is intentionally static so it can live on GitHub Pages or any other simple host without a build system.",
+          "The lack of custom backend support in Settings Sync means your app sync plan should be treated as a separate architecture decision."
+        ],
+        labs: [
+          "Publish the app to GitHub Pages or another static host.",
+          "Test it on a phone and record what feels good and what still feels desktop-only.",
+          "Choose one sync path for phase two: export/import only, GitHub-backed JSON, or a lightweight database."
+        ],
+        artifacts: [
+          "A hosted reader.",
+          "A deployment note with phone testing results.",
+          "A sync roadmap for phase two."
+        ],
+        repos: [
+          {
+            label: "MicrosoftEdge/Demos",
+            url: "https://github.com/MicrosoftEdge/Demos",
+            note: "Useful Microsoft-owned reference repo for PWA and installable web experiences."
+          }
+        ],
+        extraHtml: `
+          <h3>Recommended architecture options</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Option</th>
+                  <th>Operational cost</th>
+                  <th>Cross-device story</th>
+                  <th>When to choose it</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Static + local storage + export/import</td>
+                  <td>Very low</td>
+                  <td>Manual but reliable</td>
+                  <td>Best first release. Good for personal use and GitHub Pages.</td>
+                </tr>
+                <tr>
+                  <td>Static + GitHub auth + JSON or Gist sync</td>
+                  <td>Medium</td>
+                  <td>Good if you already live in GitHub</td>
+                  <td>Useful when you want low-friction sync without a full app backend.</td>
+                </tr>
+                <tr>
+                  <td>Static frontend + lightweight database</td>
+                  <td>Higher</td>
+                  <td>Best long-term</td>
+                  <td>Choose this only when notes, queues, and device continuity become core product behavior.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      },
+      {
+        id: "vscode-environment",
+        code: "M12",
+        title: "VS Code Environment Design",
+        track: "Environment",
+        stage: "Operator+",
+        duration: "75 min",
+        premise: "Copilot quality is constrained by the room you put it in. Settings, terminal behavior, profiles, and navigation habits decide how clean the work loop feels before AI adds anything.",
+        focusPoints: [
+          "Audit modified settings before adding more extensions. A noisy baseline hides the real bottleneck.",
+          "Use user settings for durable preferences, workspace settings for repo-specific rules, and profiles when the whole environment should switch together.",
+          "Treat the command palette, terminal, Problems view, and editor layout as one operating surface rather than four unrelated panels."
+        ],
+        officialFacts: [
+          "VS Code settings can be filtered with <code>@modified</code>, <code>@ext</code>, <code>@feature</code>, and <code>@lang</code>, which makes environment audits much faster than scrolling.",
+          "Workspace settings override user settings for that repo, and language-specific settings can layer on top again.",
+          "Profiles can package settings, extensions, snippets, tasks, and UI state into a portable operating mode."
+        ],
+        labs: [
+          "Audit your modified settings and identify which ones are global preferences versus repo-specific choices.",
+          "Create one named profile for AI-heavy work and one for quieter reading or review work.",
+          "Tune one navigation loop end to end: search, open file, run terminal command, inspect diagnostics, and return to code."
+        ],
+        artifacts: [
+          "A settings baseline note that explains why each important change exists.",
+          "One reusable profile with a clear purpose.",
+          "A short list of environment defaults you no longer want to negotiate every day."
+        ],
+        docs: [
+          {
+            label: "VS Code settings",
+            url: "https://code.visualstudio.com/docs/getstarted/settings",
+            note: "User versus workspace settings, filters, precedence, and security behavior."
+          },
+          {
+            label: "Profiles in VS Code",
+            url: "https://code.visualstudio.com/docs/configure/profiles",
+            note: "Use profiles to switch entire working modes instead of chasing individual toggles."
+          },
+          {
+            label: "Environment playbook",
+            url: "./deep-dives/vscode-environment-playbook.html",
+            note: "Local deep dive for a saner editor baseline."
+          }
+        ],
+        repos: [
+          {
+            label: "microsoft/vscode-docs",
+            url: "https://github.com/microsoft/vscode-docs",
+            note: "Use the docs source to verify settings, profiles, and sync behavior."
+          },
+          {
+            label: "microsoft/vscode",
+            url: "https://github.com/microsoft/vscode",
+            note: "Inspect how the product team structures built-in guidance and default workflows."
+          }
+        ],
+        commands: [
+          {
+            command: "Preferences: Open Settings (JSON)",
+            note: "Audit the exact settings state instead of relying only on the UI."
+          },
+          {
+            command: "Profiles: Create Profile",
+            note: "Package a real operating mode instead of a loose collection of tweaks."
+          },
+          {
+            command: "View: Toggle Terminal",
+            note: "Make the terminal part of your default loop, not a separate app."
+          }
+        ],
+        extraHtml: `
+          <h3>Control surface map</h3>
+          <ul class="list">
+            <li><strong>User settings</strong> are for durable personal defaults.</li>
+            <li><strong>Workspace settings</strong> are for repo-specific rules such as formatters, excludes, and file associations.</li>
+            <li><strong>Profiles</strong> are for whole working modes like research, AI-heavy coding, or review.</li>
+            <li><strong>User tasks</strong> are for portable automation you want across repos and machines.</li>
+          </ul>
+        `
+      },
+      {
+        id: "extension-strategy",
+        code: "M13",
+        title: "Extensions, Recommendations, and Trust",
+        track: "Environment",
+        stage: "Workflow Builder",
+        duration: "75 min",
+        premise: "Extensions are force multipliers and failure multipliers. Your stack should be explicit, reviewed, and tied to workflows you can actually defend.",
+        focusPoints: [
+          "Split extensions into core, contextual, and experimental. If everything is installed forever, nothing is intentional.",
+          "Use workspace recommendations to document what a repo benefits from without forcing every experiment into your global setup.",
+          "Trust is part of the design. Publisher reputation, permissions, and update behavior matter when AI tools touch code and automation."
+        ],
+        officialFacts: [
+          "The Extensions view supports filters such as <code>@installed</code>, <code>@recommended</code>, and <code>@updates</code>, which makes extension audits much faster.",
+          "Workspace recommendations live in <code>.vscode/extensions.json</code> and help repos declare helpful tooling without mutating user state directly.",
+          "Profiles are the cleanest way to vary extension stacks across contexts without uninstalling and reinstalling tools all week."
+        ],
+        labs: [
+          "Audit your installed extensions into keep, watch, and remove buckets.",
+          "Create or update one repo-level <code>.vscode/extensions.json</code> file for a project that truly benefits from a known tool stack.",
+          "Disable at least one noisy extension at the workspace or profile level and note what improved."
+        ],
+        artifacts: [
+          "A trimmed extension stack with rationale.",
+          "One workspace recommendation list.",
+          "A trust rubric you can apply before installing new AI or automation tooling."
+        ],
+        docs: [
+          {
+            label: "Extension Marketplace",
+            url: "https://code.visualstudio.com/docs/editor/extension-marketplace",
+            note: "Install, filter, disable, and recommend extensions intentionally."
+          },
+          {
+            label: "Profiles in VS Code",
+            url: "https://code.visualstudio.com/docs/configure/profiles",
+            note: "Profiles are the cleanest way to vary extension stacks across contexts."
+          },
+          {
+            label: "Environment playbook",
+            url: "./deep-dives/vscode-environment-playbook.html",
+            note: "Local guide with extension governance and profile packaging advice."
+          }
+        ],
+        repos: [
+          {
+            label: "microsoft/vscode-extension-samples",
+            url: "https://github.com/microsoft/vscode-extension-samples",
+            note: "Good reference set for understanding what mature extensions actually do."
+          },
+          {
+            label: "microsoft/vscode",
+            url: "https://github.com/microsoft/vscode",
+            note: "Study built-in extensions before assuming you need another dependency."
+          }
+        ],
+        commands: [
+          {
+            command: "Extensions: Show Installed Extensions",
+            note: "Start every extension cleanup with the actual inventory."
+          },
+          {
+            command: "Extensions: Show Recommended Extensions",
+            note: "Compare your repo-specific needs to your global stack."
+          },
+          {
+            command: "Profiles: Show Contents",
+            note: "Inspect what a profile really packages before you sync it."
+          }
+        ],
+        warning: "Do not turn your editor into a museum of maybe-useful extensions. Every addition should earn its place by reducing friction you can name.",
+        extraHtml: `
+          <h3>Extension decision rubric</h3>
+          <ul class="list">
+            <li><strong>Core:</strong> you use it in most repos and would immediately miss it.</li>
+            <li><strong>Contextual:</strong> the repo or profile clearly benefits from it.</li>
+            <li><strong>Experimental:</strong> it has a real workflow trial and an exit date.</li>
+          </ul>
+        `
+      },
+      {
+        id: "foundations-stack",
+        code: "M14",
+        title: "Foundations: GitHub, Docker, Frameworks, and Models",
+        track: "Foundations",
+        stage: "Context Architect",
+        duration: "120 min",
+        premise: "Many AI failures are not model failures. They are platform ambiguity. GitHub, diffs, runtime setup, containers, framework conventions, and model awareness decide whether the repo is legible enough for fast iteration.",
+        focusPoints: [
+          "Use source control as a thinking surface: what changed, why, what is still noisy, and what should not ship.",
+          "Know the runtime story for each repo: package manager, scripts, services, env files, and where the app actually starts.",
+          "Separate the model from the host, the tool wrapper, and the workflow around it so you stop evaluating AI choices blindly."
+        ],
+        officialFacts: [
+          "A clean diff is easier for both humans and agents to reason about than a blended pile of unrelated edits.",
+          "Dev containers and Docker reduce environment drift when setup noise is louder than the product problem you are trying to solve.",
+          "A lightweight evaluation log beats memory: record which task you tried, which model or tool you used, and what actually failed."
+        ],
+        labs: [
+          "Write a runtime map for one existing repo: install, run, test, build, env vars, and external services.",
+          "Create a feature branch for one real cleanup or automation pass and compare the resulting diff to your plan.",
+          "Compare two frameworks or model/tooling paths against one real task and note the difference in failure shape."
+        ],
+        artifacts: [
+          "One runtime map you can hand to a teammate or an agent.",
+          "A repo hygiene checklist for your own projects.",
+          "A simple model and framework evaluation note."
+        ],
+        docs: [
+          {
+            label: "Source control in VS Code",
+            url: "https://code.visualstudio.com/docs/sourcecontrol/overview",
+            note: "Use the built-in Git surface as part of the default loop."
+          },
+          {
+            label: "Dev Containers in VS Code",
+            url: "https://code.visualstudio.com/docs/devcontainers/containers",
+            note: "Start here if your setup story keeps drifting across machines."
+          },
+          {
+            label: "Hugging Face documentation",
+            url: "https://huggingface.co/docs",
+            note: "Use it to understand model tasks, libraries, and hosting surfaces without guessing."
+          },
+          {
+            label: "Foundations stack guide",
+            url: "./deep-dives/foundations-stack-guide.html",
+            note: "Local guide connecting GitHub, Docker, frameworks, and model awareness."
+          }
+        ],
+        repos: [
+          {
+            label: "skills/introduction-to-github",
+            url: "https://github.com/skills/introduction-to-github",
+            note: "A clean repo-based path for learning core GitHub motions."
+          },
+          {
+            label: "devcontainers/templates",
+            url: "https://github.com/devcontainers/templates",
+            note: "Reference templates for repeatable dev environments."
+          },
+          {
+            label: "huggingface/transformers",
+            url: "https://github.com/huggingface/transformers",
+            note: "Canonical reference repo for open-model workflows and task patterns."
+          }
+        ],
+        commands: [
+          {
+            command: "Git: Create Branch",
+            note: "Isolate a real lab before you start editing."
+          },
+          {
+            command: "Dev Containers: Reopen in Container",
+            note: "Use when the environment, not the code, is the repeated source of friction."
+          },
+          {
+            command: "Tasks: Run Build Task",
+            note: "Once the runtime is clear, automate it."
+          }
+        ],
+        extraHtml: `
+          <h3>Runtime audit checklist</h3>
+          <ul class="list">
+            <li>What command starts the app or service?</li>
+            <li>What command proves the repo is healthy: test, lint, build, or all three?</li>
+            <li>Which environment variables or services block a clean local run?</li>
+            <li>Would Docker or a dev container remove real friction, or just move it?</li>
+          </ul>
+        `
+      },
+      {
+        id: "workflow-practicum",
+        code: "M15",
+        title: "Workflow Patterns and Living Practice",
+        track: "Practicum",
+        stage: "Platform Builder",
+        duration: "90 min",
+        premise: "The curriculum should improve your existing projects while you learn. Treat each module as a move you make inside a real repo, not as passive reading.",
+        focusPoints: [
+          "Attach every serious module to a real project, repo, or workstream so the course leaves behind working improvements instead of abstract notes.",
+          "Keep a deduped queue of projects and a shared workbench notebook so repeated problems become visible across modules.",
+          "Measure before and after whenever possible: prompts repeated, cleanup work removed, validation time reduced, or repo structure clarified."
+        ],
+        officialFacts: [
+          "This app stores module notes, queue items, and workbook text locally so it can stay static-host friendly and work offline as a PWA shell.",
+          "Settings Sync can move prompts, instructions, profiles, tasks, extensions, and MCP configuration, but it does not sync this workbook state for you.",
+          "A useful practicum starts with an existing repo, one scoped improvement target, and evidence you can compare later."
+        ],
+        labs: [
+          "Queue at least three existing projects you care about and assign one concrete improvement target to each.",
+          "Apply one module directly to one repo and capture a before-and-after note in the workbench.",
+          "Promote one repeated lesson from your notebook into a durable asset such as a prompt, instruction, task, or profile tweak."
+        ],
+        artifacts: [
+          "A visible project queue.",
+          "A cross-module workbench note.",
+          "One real improvement record tied to a repo you already own."
+        ],
+        docs: [
+          {
+            label: "Workflow pattern atlas",
+            url: "./deep-dives/workflow-patterns.html",
+            note: "Local guide with concrete diagrams for common vibe-coding loops."
+          },
+          {
+            label: "Project workbook",
+            url: "./deep-dives/project-workbook.html",
+            note: "Notebook-style template for audits, labs, and retrospectives."
+          },
+          {
+            label: "VS Code workspaces",
+            url: "https://code.visualstudio.com/docs/editor/workspaces",
+            note: "Use multi-root workspaces when one lab spans more than one repo."
+          }
+        ],
+        repos: [
+          {
+            label: "microsoft/vscode-docs",
+            url: "https://github.com/microsoft/vscode-docs",
+            note: "A docs-heavy repo that benefits from prompts, instructions, and review loops."
+          },
+          {
+            label: "microsoft/vscode",
+            url: "https://github.com/microsoft/vscode",
+            note: "A large product repo where audits, search, and validation discipline matter."
+          }
+        ],
+        commands: [
+          {
+            command: "File: Add Folder to Workspace",
+            note: "Build a project lab workspace without flattening all repos into one folder."
+          },
+          {
+            command: "Workspaces: Save Workspace As",
+            note: "Capture a stable lab environment for a repeated practice sequence."
+          }
+        ],
+        extraHtml: `
+          <h3>Practice sprint template</h3>
+          <ol class="list">
+            <li>Name the repo and the friction you are trying to reduce.</li>
+            <li>Choose the module move and the artifact it should produce.</li>
+            <li>Record the evidence: diff, command output, screenshot, or workflow note.</li>
+            <li>Promote the repeated lesson into a prompt, instruction, task, or profile change.</li>
+          </ol>
+        `
+      },
+      {
+        id: "capstone-rubric",
+        code: "M16",
+        title: "Capstone and Certification Rubric",
+        track: "Assessment",
+        stage: "Platform Integrator",
+        duration: "2-4 weeks",
+        premise: "Mastery is not a vibe. It is evidence. Your capstone should prove that you can design, customize, validate, and ship a Copilot-powered workflow end to end.",
+        focusPoints: [
+          "Pick one real repo or product context and make the workflow measurable before and after your customization changes.",
+          "Treat the capstone as a portfolio piece: instructions, prompts, skills, agents, tasks, MCP, validation, and deployment evidence in one place.",
+          "Your grade is based on reliability and reuse, not on how many AI buzzwords you can stack into the README."
+        ],
+        officialFacts: [
+          "User-level prompts, instructions, profiles, and MCP configuration can travel through Settings Sync, so your capstone should use that portability deliberately where it helps.",
+          "A static curriculum or command-center artifact can be hosted separately from your VS Code customizations, which means you can teach and operate from the same system.",
+          "The strongest evidence bundle mixes first-party conventions with your own measured workflow results."
+        ],
+        labs: [
+          "Select one production-like repo and establish a baseline for cycle time, repeat prompts, or QA friction.",
+          "Build the workflow stack: instructions, prompt library, one skill or agent, one task loop, one validation step, and one delivery artifact.",
+          "Write a short retrospective: what improved, what still required manual judgment, and what should be generalized next."
+        ],
+        artifacts: [
+          "A finished capstone repo or portfolio package.",
+          "A before-and-after workflow note.",
+          "A published reader, profile export, or demo that proves portability."
+        ],
+        extraHtml: `
+          <h3>Certification tiers</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tier</th>
+                  <th>Must demonstrate</th>
+                  <th>Minimum evidence</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Operator</td>
+                  <td>Can work intentionally with environment, prompt, instruction, and validation basics.</td>
+                  <td>Four completed modules, two signed-off labs, one environment baseline, and one reusable prompt or instruction layer.</td>
+                </tr>
+                <tr>
+                  <td>Workflow Builder</td>
+                  <td>Can automate repeatable loops and tie learning to real projects.</td>
+                  <td>Eight completed modules, one task loop, one project workbook entry, and one user-level profile.</td>
+                </tr>
+                <tr>
+                  <td>Context Architect</td>
+                  <td>Can compose skills, agents, MCP, browser validation, and platform choices responsibly.</td>
+                  <td>Twelve completed modules, one skill or custom agent, one MCP-backed workflow, one cross-device sync checklist, and one runtime or model evaluation note.</td>
+                </tr>
+                <tr>
+                  <td>Platform Integrator</td>
+                  <td>Can package the workflow as a durable, teachable system.</td>
+                  <td>All modules complete, capstone shipped, delivery artifact hosted, and measured before/after notes across at least one real project.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      }
+    ];
+
+    const moduleIndex = Object.fromEntries(modules.map((module, index) => [module.id, index]));
+
+    const state = {
+      activeModule: modules[0].id,
+      query: "",
+      goal: "",
+      projectQueue: "",
+      workbench: "",
+      showNav: window.innerWidth > 1180,
+      showNotes: window.innerWidth > 1180,
+      modules: {},
+      notes: {},
+      toast: null,
+      toastTone: "neutral"
+    };
+
+    const app = document.getElementById("app");
+    const importInput = document.getElementById("import-input");
+    let toastTimer = null;
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function stripHtml(value) {
+      return String(value).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+    }
+
+    function ensureStateShape() {
+      modules.forEach((module) => {
+        if (!state.modules[module.id] || typeof state.modules[module.id] !== "object") {
+          state.modules[module.id] = { complete: false, lab: false };
+        }
+        state.modules[module.id].complete = Boolean(state.modules[module.id].complete);
+        state.modules[module.id].lab = Boolean(state.modules[module.id].lab);
+
+        if (typeof state.notes[module.id] !== "string") {
+          state.notes[module.id] = state.notes[module.id] ? String(state.notes[module.id]) : "";
+        }
+      });
+
+      if (typeof state.projectQueue !== "string") {
+        state.projectQueue = state.projectQueue ? String(state.projectQueue) : "";
+      }
+
+      if (typeof state.workbench !== "string") {
+        state.workbench = state.workbench ? String(state.workbench) : "";
+      }
+
+      if (!(state.activeModule in moduleIndex)) {
+        state.activeModule = modules[0].id;
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          ensureStateShape();
+          return;
+        }
+
+        const saved = JSON.parse(raw);
+        if (saved && typeof saved === "object") {
+          if (typeof saved.activeModule === "string") {
+            state.activeModule = saved.activeModule;
+          }
+          if (typeof saved.goal === "string") {
+            state.goal = saved.goal;
+          }
+          if (typeof saved.projectQueue === "string") {
+            state.projectQueue = saved.projectQueue;
+          }
+          if (typeof saved.workbench === "string") {
+            state.workbench = saved.workbench;
+          }
+          if (saved.modules && typeof saved.modules === "object") {
+            state.modules = saved.modules;
+          }
+          if (saved.notes && typeof saved.notes === "object") {
+            state.notes = saved.notes;
+          }
+        }
+      } catch (error) {
+        console.warn("Could not load saved curriculum state.", error);
+      }
+
+      ensureStateShape();
+    }
+
+    function saveState() {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          version: APP_VERSION,
+          activeModule: state.activeModule,
+          goal: state.goal,
+          projectQueue: state.projectQueue,
+          workbench: state.workbench,
+          modules: state.modules,
+          notes: state.notes
+        })
+      );
+    }
+
+    function getVisibleModules() {
+      const query = state.query.trim().toLowerCase();
+      if (!query) {
+        return modules;
+      }
+
+      return modules.filter((module) => {
+        const haystack = [
+          module.code,
+          module.title,
+          module.track,
+          module.stage,
+          module.premise,
+          ...(module.focusPoints || []),
+          ...(module.officialFacts || []),
+          ...(module.labs || []),
+          ...(module.artifacts || [])
+        ]
+          .join(" ")
+          .toLowerCase();
+
+        return haystack.includes(query);
+      });
+    }
+
+    function getActiveModule() {
+      return modules[moduleIndex[state.activeModule]] || modules[0];
+    }
+
+    function countWords(value) {
+      return String(value).trim().split(/\s+/).filter(Boolean).length;
+    }
+
+    function countNonEmptyLines(value) {
+      return String(value)
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean).length;
+    }
+
+    function normalizeQueueValue(value) {
+      return String(value || "").trim().toLowerCase();
+    }
+
+    function parseProjectQueue(value) {
+      const items = String(value)
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .map((line, index) => {
+          const parts = line.split("|").map((segment) => segment.trim());
+          const repo = parts[0] || `Queue item ${index + 1}`;
+
+          return {
+            id: `queue-${index + 1}`,
+            repo,
+            friction: parts[1] || "Capture the repeated friction or desired outcome.",
+            nextLab: parts[2] || "Name the next lab, prompt, or validation step.",
+            status: parts[3] || "Queued",
+            normalizedRepo: normalizeQueueValue(repo)
+          };
+        });
+
+      const repoCounts = {};
+
+      items.forEach((item) => {
+        repoCounts[item.normalizedRepo] = (repoCounts[item.normalizedRepo] || 0) + 1;
+      });
+
+      return items.map((item) => ({
+        ...item,
+        duplicate: repoCounts[item.normalizedRepo] > 1
+      }));
+    }
+
+    function isQueueActive(item) {
+      const value = normalizeQueueValue(item.status);
+      return !/(done|complete|shipped|closed|merged|archive|archived)/.test(value);
+    }
+
+    function getQueueTone(status) {
+      const value = normalizeQueueValue(status);
+
+      if (/(done|complete|shipped|closed|merged)/.test(value)) {
+        return "success";
+      }
+
+      if (/(blocked|stalled|waiting|paused|hold)/.test(value)) {
+        return "warning";
+      }
+
+      if (/(active|progress|working|testing|review)/.test(value)) {
+        return "accent";
+      }
+
+      return "neutral";
+    }
+
+    function getRecommendationReason(module, index) {
+      if (module.id === state.activeModule && !state.modules[module.id].complete) {
+        return "Finish the active lesson while its context is still warm.";
+      }
+
+      if (module.track === "Customization") {
+        return "High leverage for reducing repeated prompting in your real repos.";
+      }
+
+      if (module.track === "Workflow") {
+        return "Moves the curriculum from reading into an executable loop.";
+      }
+
+      if (module.track === "Practicum") {
+        return "Turns the lesson into evidence on a real project instead of a note alone.";
+      }
+
+      if (index === 0) {
+        return "This is the nearest unfinished module in your current path.";
+      }
+
+      return `Advances your ${module.track.toLowerCase()} track without opening a new branch of work.`;
+    }
+
+    function getRecommendedModules(limit = 3) {
+      const start = moduleIndex[state.activeModule] || 0;
+      const ordered = modules.slice(start).concat(modules.slice(0, start));
+
+      return ordered
+        .filter((module) => !state.modules[module.id].complete)
+        .slice(0, limit)
+        .map((module, index) => ({
+          module,
+          reason: getRecommendationReason(module, index)
+        }));
+    }
+
+    function getCounts() {
+      const queueItems = parseProjectQueue(state.projectQueue);
+      const completed = modules.filter((module) => state.modules[module.id].complete).length;
+      const labs = modules.filter((module) => state.modules[module.id].lab).length;
+      const notes = modules.filter((module) => (state.notes[module.id] || "").trim().length > 0).length;
+      const queuedProjects = queueItems.length;
+      const duplicateProjects = new Set(queueItems.filter((item) => item.duplicate).map((item) => item.normalizedRepo)).size;
+      const activeProjects = queueItems.filter((item) => isQueueActive(item)).length;
+      const workbenchWords = countWords(state.workbench);
+
+      return {
+        completed,
+        labs,
+        notes,
+        queuedProjects,
+        duplicateProjects,
+        activeProjects,
+        workbenchWords,
+        percent: Math.round((completed / modules.length) * 100)
+      };
+    }
+
+    function getTier(completed) {
+      if (completed >= modules.length) return "Platform Integrator";
+      if (completed >= 12) return "Context Architect";
+      if (completed >= 8) return "Workflow Builder";
+      if (completed >= 4) return "Operator";
+      return "Onboarding";
+    }
+
+    function getTrackProgress() {
+      const progress = {};
+
+      modules.forEach((module) => {
+        if (!progress[module.track]) {
+          progress[module.track] = {
+            total: 0,
+            complete: 0,
+            labs: 0,
+            description: trackDescriptions[module.track] || ""
+          };
+        }
+
+        progress[module.track].total += 1;
+        if (state.modules[module.id].complete) {
+          progress[module.track].complete += 1;
+        }
+        if (state.modules[module.id].lab) {
+          progress[module.track].labs += 1;
+        }
+      });
+
+      return progress;
+    }
+
+    function showToast(message, tone) {
+      state.toast = message;
+      state.toastTone = tone || "neutral";
+      render();
+
+      clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => {
+        state.toast = null;
+        render();
+      }, 2400);
+    }
+
+    function exportState() {
+      const payload = {
+        version: APP_VERSION,
+        exportedAt: new Date().toISOString(),
+        activeModule: state.activeModule,
+        goal: state.goal,
+        projectQueue: state.projectQueue,
+        workbench: state.workbench,
+        modules: state.modules,
+        notes: state.notes
+      };
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = "copilot-mastery-progress.json";
+      anchor.click();
+      URL.revokeObjectURL(url);
+      showToast("Progress exported.", "success");
+    }
+
+    function loadStarterQueue() {
+      if (state.projectQueue.trim() && !window.confirm("Replace the current queue with suggested projects from this workspace?")) {
+        return;
+      }
+
+      state.projectQueue = starterProjectQueueItems.join("\n");
+      saveState();
+      render();
+      showToast("Suggested queue loaded.", "success");
+    }
+
+    function resetState() {
+      state.activeModule = modules[0].id;
+      state.goal = "";
+      state.projectQueue = "";
+      state.workbench = "";
+      state.query = "";
+      state.modules = {};
+      state.notes = {};
+      ensureStateShape();
+      saveState();
+      render();
+      showToast("Local progress cleared.", "warning");
+    }
+
+    function buildBrief(module) {
+      const parts = [
+        `${module.code} - ${module.title}`,
+        `Track: ${module.track}`,
+        `Stage: ${module.stage}`,
+        `Duration: ${module.duration}`,
+        "",
+        stripHtml(module.premise),
+        "",
+        "Focus points:"
+      ];
+
+      module.focusPoints.forEach((point) => {
+        parts.push(`- ${stripHtml(point)}`);
+      });
+
+      parts.push("", "Labs:");
+      (module.labs || []).forEach((lab) => {
+        parts.push(`- ${stripHtml(lab)}`);
+      });
+
+      return parts.join("\n");
+    }
+
+    async function copyBrief(module) {
+      try {
+        await navigator.clipboard.writeText(buildBrief(module));
+        showToast("Module brief copied.", "success");
+      } catch (error) {
+        showToast("Clipboard access is unavailable here.", "warning");
+      }
+    }
+
+    function renderList(items) {
+      if (!items || !items.length) {
+        return "";
+      }
+
+      return `<ul class="list">${items.map((item) => `<li>${item}</li>`).join("")}</ul>`;
+    }
+
+    function renderResources(resources) {
+      if (!resources || !resources.length) {
+        return "";
+      }
+
+      return `
+        <div class="resource-list">
+          ${resources
+            .map(
+              (resource) => `
+                <a class="resource-link" href="${resource.url}" target="_blank" rel="noreferrer">
+                  <strong>${resource.label}</strong>
+                  <span>${resource.note}</span>
+                </a>
+              `
+            )
+            .join("")}
+        </div>
+      `;
+    }
+
+    function renderCommands(commands) {
+      if (!commands || !commands.length) {
+        return "";
+      }
+
+      return `
+        <div class="command-list">
+          ${commands
+            .map(
+              (command) => `
+                <div class="command-card">
+                  <code>${escapeHtml(command.command)}</code>
+                  <p>${command.note}</p>
+                </div>
+              `
+            )
+            .join("")}
+        </div>
+      `;
+    }
+
+    function renderModuleCard(title, body, wide) {
+      if (!body) {
+        return "";
+      }
+
+      return `
+        <section class="card ${wide ? "wide" : ""}">
+          <h3>${title}</h3>
+          ${body}
+        </section>
+      `;
+    }
+
+    function renderRecommendedModules(items) {
+      if (!items.length) {
+        return '<p class="muted">Everything is already marked complete. Use the queue board and the before / after report to decide what becomes your capstone proof.</p>';
+      }
+
+      return `
+        <div class="spotlight-grid">
+          ${items
+            .map(({ module, reason }) => {
+              const progress = state.modules[module.id];
+              const noteWords = countWords(state.notes[module.id] || "");
+
+              return `
+                <article class="spotlight-card">
+                  <span class="spotlight-kicker">${module.code} · ${module.track}</span>
+                  <h4>${module.title}</h4>
+                  <p>${reason}</p>
+                  <div class="spotlight-meta">
+                    <span>${module.stage}</span>
+                    <span>${module.duration}</span>
+                    <span>${noteWords} note words</span>
+                    <span>${progress.lab ? "Lab signed off" : "Lab pending"}</span>
+                  </div>
+                  <button class="button secondary" data-action="open-module" data-module="${module.id}">${progress.complete ? "Review module" : "Open lesson"}</button>
+                </article>
+              `;
+            })
+            .join("")}
+        </div>
+      `;
+    }
+
+    function renderQueueBoard(items) {
+      if (!items.length) {
+        return '<div class="empty-board">Add one line per initiative using <strong>repo | desired outcome | next lab | status</strong> so the board can surface duplicates and stalled work automatically.</div>';
+      }
+
+      const duplicateRepos = new Set(items.filter((item) => item.duplicate).map((item) => item.normalizedRepo)).size;
+      const activeProjects = items.filter((item) => isQueueActive(item)).length;
+
+      return `
+        <div class="queue-summary">
+          <div class="queue-metric">
+            <strong>${items.length}</strong>
+            <span>Total queued initiatives.</span>
+          </div>
+          <div class="queue-metric">
+            <strong>${activeProjects}</strong>
+            <span>Still active or in progress.</span>
+          </div>
+          <div class="queue-metric">
+            <strong>${duplicateRepos}</strong>
+            <span>Duplicate repo names that should be merged or clarified.</span>
+          </div>
+        </div>
+        <div class="queue-grid">
+          ${items
+            .map(
+              (item) => `
+                <article class="queue-card ${item.duplicate ? "duplicate" : ""}">
+                  <div class="queue-card-head">
+                    <div>
+                      <span class="spotlight-kicker">Repo lane</span>
+                      <h4>${escapeHtml(item.repo)}</h4>
+                    </div>
+                    <span class="status-pill ${getQueueTone(item.status)}">${escapeHtml(item.status)}</span>
+                  </div>
+                  <p><strong>Desired outcome:</strong> ${escapeHtml(item.friction)}</p>
+                  <p><strong>Next lab:</strong> ${escapeHtml(item.nextLab)}</p>
+                  ${item.duplicate ? '<p class="queue-issue">Duplicate repo name detected. Merge the lines or split the initiative more clearly.</p>' : ""}
+                </article>
+              `
+            )
+            .join("")}
+        </div>
+      `;
+    }
+
+    function renderSubagentStudio() {
+      return `
+        <p class="muted">This workspace now treats <strong>readme.html</strong> as both a curriculum and an orchestration lab. The default workflow is VS Code-native: custom agents, prompt files, handoffs, and focused HTML edits. LangGraph stays in reserve for the moment the work needs background jobs or remote workers.</p>
+        <div class="studio-grid">
+          <div>
+            <span class="field-label">Local assets</span>
+            ${renderResources(subagentAssets)}
+          </div>
+          <div>
+            <span class="field-label">Improvement loop</span>
+            ${renderList(subagentFlow)}
+          </div>
+          <div>
+            <span class="field-label">Why this stack first</span>
+            ${renderList(subagentPrinciples)}
+          </div>
+          <div>
+            <span class="field-label">Go hybrid when</span>
+            ${renderList(hybridUpgradeSignals)}
+          </div>
+        </div>
+        <div class="field-label">External exemplars</div>
+        ${renderResources(externalAgentReferences)}
+      `;
+    }
+
+    function renderModule(module) {
+      const progress = state.modules[module.id];
+      const noteCount = countWords(state.notes[module.id] || "");
+      const previous = modules[moduleIndex[module.id] - 1] || null;
+      const next = modules[moduleIndex[module.id] + 1] || null;
+
+      return `
+        <section class="module-hero">
+          <span class="eyebrow">${module.code} · ${module.track}</span>
+          <h2>${module.title}</h2>
+          <p class="lede">${module.premise}</p>
+          <div class="chip-row">
+            <span class="chip">${module.stage}</span>
+            <span class="chip">${module.duration}</span>
+            <span class="chip">${progress.complete ? "Module complete" : "Module in progress"}</span>
+            <span class="chip">${progress.lab ? "Lab signed off" : "Lab pending"}</span>
+            <span class="chip">${noteCount} note words</span>
+          </div>
+          <div class="action-row">
+            <button class="button ${progress.complete ? "success" : "primary"}" data-action="toggle-complete">${progress.complete ? "Mark module incomplete" : "Mark module complete"}</button>
+            <button class="button ${progress.lab ? "warning" : "secondary"}" data-action="toggle-lab">${progress.lab ? "Clear lab sign-off" : "Sign off lab"}</button>
+            <button class="button ghost" data-action="copy-brief">Copy module brief</button>
+          </div>
+        </section>
+        ${module.warning ? `<section class="callout warning"><h3>Quality bar</h3><p>${module.warning}</p></section>` : ""}
+        <div class="module-grid">
+          ${renderModuleCard("What to internalize", renderList(module.focusPoints))}
+          ${renderModuleCard("Grounding notes", renderList(module.officialFacts))}
+          ${renderModuleCard("Labs", renderList(module.labs))}
+          ${renderModuleCard("Artifacts", renderList(module.artifacts))}
+          ${renderModuleCard("Official docs", renderResources(module.docs))}
+          ${renderModuleCard("Repo signals", renderResources(module.repos))}
+          ${renderModuleCard("Useful commands", renderCommands(module.commands))}
+          ${renderModuleCard("Extended note", module.extraHtml, true)}
+        </div>
+        <footer class="reader-footer">
+          <p>Use the notes panel to capture what should become durable instructions, what deserves a reusable prompt, and what should stay a one-off conversation.</p>
+          <div class="footer-nav">
+            ${previous ? `<button class="button secondary" data-action="open-module" data-module="${previous.id}">Previous: ${previous.code}</button>` : ""}
+            ${next ? `<button class="button primary" data-action="open-module" data-module="${next.id}">Next: ${next.code}</button>` : ""}
+          </div>
+        </footer>
+      `;
+    }
+
+    function renderSidebar(modulesToShow, counts) {
+      return `
+        <aside class="sidebar">
+          <div class="sidebar-head">
+            <span class="eyebrow">Curriculum navigator</span>
+            <h2>Build your own Copilot certification</h2>
+            <p>Use this like a command center: learn, practice, capture, and turn repeated behavior into durable assets.</p>
+          </div>
+          <div class="sidebar-search">
+            <label class="field-label" for="module-query">Find a module</label>
+            <input id="module-query" class="search-input" data-field="query" value="${escapeHtml(state.query)}" placeholder="Search by track, stage, or concept">
+            <div class="sidebar-summary">
+              <div class="summary-card">
+                <span class="field-label">Done</span>
+                <strong>${counts.completed}/${modules.length}</strong>
+              </div>
+              <div class="summary-card">
+                <span class="field-label">Labs</span>
+                <strong>${counts.labs}/${modules.length}</strong>
+              </div>
+            </div>
+          </div>
+          <div class="module-list">
+            ${modulesToShow.length
+              ? modulesToShow
+                  .map((module) => {
+                    const progress = state.modules[module.id];
+                    const hasNote = (state.notes[module.id] || "").trim().length > 0;
+                    const isActive = module.id === state.activeModule;
+
+                    return `
+                      <button class="module-button ${isActive ? "active" : ""}" data-action="open-module" data-module="${module.id}" aria-current="${isActive ? "true" : "false"}">
+                        <span class="module-code">${module.code}</span>
+                        <span>
+                          <span class="module-title">${module.title}</span>
+                          <span class="module-meta">${module.track} · ${module.duration}</span>
+                        </span>
+                        <span class="module-flags">
+                          ${progress.complete ? '<span class="flag complete">Done</span>' : ""}
+                          ${progress.lab ? '<span class="flag lab">Lab</span>' : ""}
+                          ${hasNote ? '<span class="flag note">Note</span>' : ""}
+                        </span>
+                      </button>
+                    `;
+                  })
+                  .join("")
+              : '<div class="empty-state">No modules match this search yet. Try a track name like Environment, Foundations, Practicum, or Workflow.</div>'}
+          </div>
+        </aside>
+      `;
+    }
+
+    function renderNotesPanel(module) {
+      const text = state.notes[module.id] || "";
+      const words = countWords(text);
+
+      return `
+        <aside class="notes-panel">
+          <div class="notes-head">
+            <span class="eyebrow">Portable notes</span>
+            <h2>${module.code} working notes</h2>
+            <p>Capture commands, repo references, failure modes, and the rules that should become durable customizations or shared workbook patterns later.</p>
+          </div>
+          <div class="notes-body">
+            <label class="field-label" for="module-notes">Notes for ${module.title}</label>
+            <textarea id="module-notes" class="notes-area" data-field="active-note" placeholder="What belongs in your next prompt, instruction file, skill, profile, or MCP policy?">${escapeHtml(text)}</textarea>
+            <p class="notes-help">This page stores progress and notes locally in your browser so it works as a static artifact. Export/import is included because real cross-device app sync still needs a backend, and the cross-module workbook lives in the reader cards.</p>
+          </div>
+          <div class="notes-meta">
+            <strong>${words} words saved locally</strong>
+            <p>Use export before moving devices if you have not added a real sync backend yet.</p>
+          </div>
+        </aside>
+      `;
+    }
+
+    function render() {
+      const counts = getCounts();
+      const module = getActiveModule();
+      const visibleModules = getVisibleModules();
+      const queueItems = parseProjectQueue(state.projectQueue);
+      const recommendations = getRecommendedModules(3);
+      const tier = getTier(counts.completed);
+      const trackProgress = getTrackProgress();
+      const showBackdrop = window.innerWidth <= 1180 && (state.showNav || state.showNotes);
+
+      app.innerHTML = `
+        <div class="app-shell">
+          <header class="topbar">
+            <div class="topbar-left">
+              <div class="brand-mark">CM</div>
+              <div class="brand-copy">
+                <span class="eyebrow">VS Code + GitHub Copilot workflow system</span>
+                <h1>Copilot Mastery Studio</h1>
+                <p>A runnable, reading-first curriculum and workbook for building your own professional certification path around Copilot in VS Code.</p>
+              </div>
+            </div>
+            <div class="topbar-actions">
+              <button class="pill-button" data-action="toggle-nav"><strong>${state.showNav ? "Hide" : "Show"}</strong> curriculum</button>
+              <button class="pill-button" data-action="toggle-notes"><strong>${state.showNotes ? "Hide" : "Show"}</strong> notes</button>
+            </div>
+          </header>
+
+          <button class="backdrop ${showBackdrop ? "show" : ""}" data-action="close-panels" aria-label="Close panels"></button>
+
+          <div class="workspace ${state.showNav ? "sidebar-open" : "sidebar-closed"} ${state.showNotes ? "notes-open" : "notes-closed"}">
+            ${renderSidebar(visibleModules, counts)}
+
+            <main class="reader">
+              <div class="reader-scroll">
+                <div class="reader-inner">
+                  <div class="stat-grid">
+                    <section class="stat-card">
+                      <span class="field-label">Modules complete</span>
+                      <strong>${counts.completed}</strong>
+                      <span class="muted">${counts.percent}% of the curriculum finished.</span>
+                    </section>
+                    <section class="stat-card">
+                      <span class="field-label">Labs signed off</span>
+                      <strong>${counts.labs}</strong>
+                      <span class="muted">Use labs as proof, not as reading comprehension quizzes.</span>
+                    </section>
+                    <section class="stat-card">
+                      <span class="field-label">Queued projects</span>
+                      <strong>${counts.queuedProjects}</strong>
+                      <span class="muted">Keep the queue deduped so the next worthwhile lab is obvious.</span>
+                    </section>
+                    <section class="stat-card">
+                      <span class="field-label">Current tier</span>
+                      <strong>${tier}</strong>
+                      <span class="muted">The real target is reliability and reuse, not novelty.</span>
+                    </section>
+                  </div>
+
+                  <div class="module-grid">
+                    <section class="card">
+                      <h3>Review result</h3>
+                      <ul class="list">
+                        <li>The original file was React component code saved as <code>readme.html</code>.</li>
+                        <li>It imported React and <code>lucide-react</code> but the folder had no runtime, bundler, or mount point.</li>
+                        <li>The correct fix was structural: replace the JSX artifact with a standalone HTML, CSS, and JavaScript app.</li>
+                      </ul>
+                    </section>
+                    <section class="card">
+                      <h3>What this rebuild adds</h3>
+                      <ul class="list">
+                        <li>A real static runtime that works locally with no framework or build system.</li>
+                        <li>A guided runway: recommended next modules, a clearer queue board, and a companion playbook for the new subagent flow.</li>
+                        <li>A local-first project queue and shared workbench so the course can improve your existing repos instead of living only as reference material.</li>
+                      </ul>
+                    </section>
+                    <section class="card">
+                      <h3>Workbook mode</h3>
+                      <ul class="list">
+                        <li>Use module notes for local observations tied to one lesson.</li>
+                        <li>Use the shared workbench for patterns, failed ideas, and cross-repo lessons.</li>
+                        <li>Keep the project queue visible so repeated cleanup and organization work becomes actionable instead of aspirational.</li>
+                      </ul>
+                    </section>
+                    <section class="card">
+                      <h3>Sync reality</h3>
+                      <p class="muted">VS Code can sync your user prompts, instructions, profiles, user tasks, and MCP configuration. This web artifact cannot ride on that mechanism. Its notes, queue, and workbench still need export/import or a dedicated backend if you want device-to-device continuity.</p>
+                    </section>
+                    <section class="card">
+                      <h3>Delivery recommendation</h3>
+                      <p class="muted">Treat this as a static command center first. GitHub Pages remains the right initial host, and VS Code-native custom agents are the right first orchestration layer. Add backend sync or LangGraph only when the workflow actually needs them.</p>
+                    </section>
+                    <section class="card">
+                      <h3>Subagent loop</h3>
+                      <ul class="list">
+                        <li>Research first: inspect the artifact, sibling guides, official docs, and GitHub examples before editing.</li>
+                        <li>Design second: update the HTML and companion pages without breaking the localStorage contract.</li>
+                        <li>Review third: use a read-only reviewer to challenge accessibility, navigation, and evidence quality before you call the work done.</li>
+                      </ul>
+                    </section>
+                    <section class="card wide">
+                      <h3>Recommended next modules</h3>
+                      <p class="muted">Use this as the textbook-style on-ramp. The closest unfinished modules stay visible so the studio behaves less like a flat catalog and more like a guided sequence.</p>
+                      ${renderRecommendedModules(recommendations)}
+                    </section>
+                    <section class="card wide">
+                      <h3>Track map</h3>
+                      <div class="track-grid">
+                        ${Object.entries(trackProgress)
+                          .map(
+                            ([track, info]) => `
+                              <div class="track-card">
+                                <strong>${track}</strong>
+                                <p>${info.description}</p>
+                                <span class="progress-line">${info.complete}/${info.total} modules complete · ${info.labs} labs signed off</span>
+                              </div>
+                            `
+                          )
+                          .join("")}
+                      </div>
+                    </section>
+                    <section class="card wide">
+                      <h3>Companion guides</h3>
+                      ${renderResources(companionGuides)}
+                    </section>
+                    <section class="card wide">
+                      <h3>Subagent studio</h3>
+                      ${renderSubagentStudio()}
+                    </section>
+                    <section class="card wide">
+                      <h3>Queue board</h3>
+                      <p class="muted">The textarea stays intentionally lightweight, but this board turns it into a more honest practice lane by surfacing duplicates, active work, and the next lab at a glance.</p>
+                      ${renderQueueBoard(queueItems)}
+                    </section>
+                    <section class="card">
+                      <h3>Project practice queue</h3>
+                      <textarea id="project-queue" class="paper-area" data-field="project-queue" placeholder="One line per project. Example: Extension cleanup sandbox | cleanup extension architecture | review prompt + test loop | active">${escapeHtml(state.projectQueue)}</textarea>
+                      <p class="muted">${counts.activeProjects} active item${counts.activeProjects === 1 ? "" : "s"}. ${counts.duplicateProjects ? `${counts.duplicateProjects} duplicate repo name${counts.duplicateProjects === 1 ? " is" : "s are"} flagged for cleanup.` : "No duplicate repo names are flagged right now."}</p>
+                      <div class="quick-actions">
+                        <button class="button secondary" data-action="load-starter-queue">Load suggested queue</button>
+                      </div>
+                    </section>
+                    <section class="card">
+                      <h3>Shared workbench</h3>
+                      <textarea id="workbench" class="paper-area" data-field="workbench" placeholder="Capture cross-module experiments, failed ideas, cleanup notes, prompt drafts, command sequences, and what should become durable later.">${escapeHtml(state.workbench)}</textarea>
+                      <p class="muted">${counts.workbenchWords} words captured across the shared notebook. Use it for patterns that span more than one module or repo.</p>
+                    </section>
+                    <section class="card wide">
+                      <h3>What to capture while you practice</h3>
+                      ${renderList(workbookPrompts)}
+                    </section>
+                    <section class="card wide">
+                      <h3>Portable workflow state</h3>
+                      <div class="action-panel">
+                        <div class="goal-field">
+                          <label class="field-label" for="goal-input">What should this curriculum improve for you right now?</label>
+                          <input id="goal-input" class="goal-input" data-field="goal" value="${escapeHtml(state.goal)}" placeholder="Example: ship a better AI workflow for my product repos and keep it synced across desktop and phone">
+                        </div>
+                        <div class="quick-actions">
+                          <button class="button secondary" data-action="export-state">Export progress</button>
+                          <button class="button secondary" data-action="import-state">Import progress</button>
+                          <button class="button ghost" data-action="reset-state">Reset local data</button>
+                        </div>
+                      </div>
+                      <p class="muted">This build is intentionally local-first and static. That keeps the hosting story simple today, allows GitHub Pages deployment, and enables installable PWA behavior once the site is served over HTTPS.</p>
+                    </section>
+                  </div>
+
+                  ${renderModule(module)}
+                </div>
+              </div>
+            </main>
+
+            ${renderNotesPanel(module)}
+          </div>
+        </div>
+        ${state.toast ? `<div class="toast ${state.toastTone}">${state.toast}</div>` : ""}
+      `;
+    }
+
+    app.addEventListener("click", (event) => {
+      const trigger = event.target.closest("[data-action]");
+      if (!trigger) {
+        return;
+      }
+
+      const action = trigger.dataset.action;
+      const activeModule = getActiveModule();
+
+      if (action === "toggle-nav") {
+        state.showNav = !state.showNav;
+        render();
+        return;
+      }
+
+      if (action === "toggle-notes") {
+        state.showNotes = !state.showNotes;
+        render();
+        return;
+      }
+
+      if (action === "close-panels") {
+        state.showNav = false;
+        state.showNotes = false;
+        render();
+        return;
+      }
+
+      if (action === "open-module") {
+        state.activeModule = trigger.dataset.module;
+        saveState();
+        if (window.innerWidth <= 1180) {
+          state.showNav = false;
+        }
+        render();
+        const reader = document.querySelector(".reader-scroll");
+        if (reader) {
+          reader.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        return;
+      }
+
+      if (action === "toggle-complete") {
+        state.modules[activeModule.id].complete = !state.modules[activeModule.id].complete;
+        saveState();
+        render();
+        return;
+      }
+
+      if (action === "toggle-lab") {
+        state.modules[activeModule.id].lab = !state.modules[activeModule.id].lab;
+        saveState();
+        render();
+        return;
+      }
+
+      if (action === "copy-brief") {
+        copyBrief(activeModule);
+        return;
+      }
+
+      if (action === "export-state") {
+        exportState();
+        return;
+      }
+
+      if (action === "import-state") {
+        importInput.click();
+        return;
+      }
+
+      if (action === "load-starter-queue") {
+        loadStarterQueue();
+        return;
+      }
+
+      if (action === "reset-state") {
+        if (window.confirm("Reset all saved notes and progress for this curriculum?")) {
+          resetState();
+        }
+      }
+    });
+
+    app.addEventListener("input", (event) => {
+      const field = event.target.dataset.field;
+      if (!field) {
+        return;
+      }
+
+      if (field === "query") {
+        state.query = event.target.value;
+        render();
+        return;
+      }
+
+      if (field === "goal") {
+        state.goal = event.target.value;
+        saveState();
+        return;
+      }
+
+      if (field === "project-queue") {
+        state.projectQueue = event.target.value;
+        saveState();
+        return;
+      }
+
+      if (field === "workbench") {
+        state.workbench = event.target.value;
+        saveState();
+        return;
+      }
+
+      if (field === "active-note") {
+        state.notes[state.activeModule] = event.target.value;
+        saveState();
+      }
+    });
+
+    importInput.addEventListener("change", async (event) => {
+      const [file] = event.target.files || [];
+      if (!file) {
+        return;
+      }
+
+      try {
+        const text = await file.text();
+        const incoming = JSON.parse(text);
+
+        if (!incoming || typeof incoming !== "object") {
+          throw new Error("Invalid payload.");
+        }
+
+        state.activeModule = typeof incoming.activeModule === "string" ? incoming.activeModule : state.activeModule;
+        state.goal = typeof incoming.goal === "string" ? incoming.goal : state.goal;
+  state.projectQueue = typeof incoming.projectQueue === "string" ? incoming.projectQueue : state.projectQueue;
+  state.workbench = typeof incoming.workbench === "string" ? incoming.workbench : state.workbench;
+        state.modules = incoming.modules && typeof incoming.modules === "object" ? incoming.modules : {};
+        state.notes = incoming.notes && typeof incoming.notes === "object" ? incoming.notes : {};
+        ensureStateShape();
+        saveState();
+        render();
+        showToast("Progress imported.", "success");
+      } catch (error) {
+        console.error(error);
+        showToast("Import failed. Check the JSON file.", "warning");
+      } finally {
+        importInput.value = "";
+      }
+    });
+
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && (state.showNav || state.showNotes)) {
+        state.showNav = false;
+        state.showNotes = false;
+        render();
+      }
+    });
+
+    loadState();
+    render();
+
+    if ("serviceWorker" in navigator && /^https?:$/.test(window.location.protocol)) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch((error) => {
+          console.warn("Service worker registration failed.", error);
+        });
+      });
+    }
+  </script>
+</body>
+</html>

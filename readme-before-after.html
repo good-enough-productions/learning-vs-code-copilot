@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Copilot Mastery Studio - Before and After</title>
+  <meta name="description" content="A before-and-after artifact for the Copilot Mastery Studio upgrade.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #08192a;
+      --canvas-2: #173754;
+      --paper: #f6efe2;
+      --ink: #173247;
+      --muted: #556a7b;
+      --line: #d7c8b2;
+      --accent: #d96c32;
+      --teal: #2d7a6d;
+      --shadow: 0 24px 64px rgba(2, 10, 20, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      color: #dce6f0;
+      background:
+        radial-gradient(circle at top left, rgba(240, 191, 77, 0.14), transparent 28%),
+        radial-gradient(circle at 85% 14%, rgba(45, 122, 109, 0.18), transparent 30%),
+        linear-gradient(180deg, var(--canvas) 0%, var(--canvas-2) 54%, #102741 100%);
+      padding: 24px;
+    }
+
+    .shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero,
+    .card,
+    .footer {
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(10, 24, 39, 0.76);
+      backdrop-filter: blur(16px);
+    }
+
+    .hero {
+      padding: 28px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(220, 230, 240, 0.72);
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-family: "Fraunces", Georgia, serif;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    h1 { font-size: clamp(2rem, 4vw, 3.5rem); }
+    h2 { font-size: 1.55rem; color: var(--ink); margin-bottom: 14px; }
+    h3 { font-size: 1.08rem; color: var(--ink); margin-bottom: 10px; }
+
+    .hero-copy {
+      max-width: 60rem;
+      color: rgba(220, 230, 240, 0.82);
+      line-height: 1.7;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #fff7f0;
+      background: rgba(217, 108, 50, 0.9);
+      font-weight: 700;
+    }
+
+    .chip.secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #dce6f0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card {
+      padding: 22px;
+      background: linear-gradient(180deg, rgba(255, 248, 239, 0.98), rgba(246, 239, 226, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .card.wide {
+      grid-column: 1 / -1;
+    }
+
+    .card p,
+    .card li,
+    .card td,
+    .card th {
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .compare-grid,
+    .metric-grid,
+    .file-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .compare-grid,
+    .metric-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .file-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .mini-card {
+      padding: 18px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.54);
+    }
+
+    .mini-card.before {
+      border-color: rgba(217, 108, 50, 0.34);
+      background: rgba(255, 244, 237, 0.78);
+    }
+
+    .mini-card.after {
+      border-color: rgba(45, 122, 109, 0.32);
+      background: rgba(240, 252, 249, 0.78);
+    }
+
+    .kicker {
+      display: inline-block;
+      margin-bottom: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(23, 50, 71, 0.66);
+    }
+
+    .list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      text-align: left;
+      vertical-align: top;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    code {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.95em;
+    }
+
+    .footer {
+      padding: 20px 22px;
+    }
+
+    .footer p {
+      margin: 0;
+      color: rgba(220, 230, 240, 0.78);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 900px) {
+      .grid,
+      .compare-grid,
+      .metric-grid,
+      .file-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      body { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <span class="eyebrow">Evidence Artifact</span>
+      <h1>Copilot Mastery Studio: Before and After</h1>
+      <p class="hero-copy">This report captures the upgrade applied to <code>readme.html</code>. The main goal was not just to polish the page, but to turn it into a stronger learning surface and to surround it with a reusable VS Code-native subagent workflow for future iterations.</p>
+      <div class="actions">
+        <a class="chip" href="./readme.html">Open upgraded studio</a>
+        <a class="chip secondary" href="./deep-dives/subagent-studio.html">Open playbook</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card wide">
+        <h2>High-level shift</h2>
+        <div class="metric-grid">
+          <div class="mini-card">
+            <span class="kicker">Before</span>
+            <h3>Strong curriculum, flatter workflow</h3>
+            <p>The page already had good content, local persistence, and a polished shell, but it still behaved more like a linear catalog than a guided textbook or an improvement cockpit.</p>
+          </div>
+          <div class="mini-card after">
+            <span class="kicker">After</span>
+            <h3>Guided studio plus workflow assets</h3>
+            <p>The page now includes recommended next modules, a queue board, a one-click starter queue action, a visible subagent workflow, and dedicated `.github` assets that let the improvement loop be repeated inside VS Code Copilot.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card wide">
+        <h2>Before vs After</h2>
+        <div class="compare-grid">
+          <div class="mini-card before">
+            <span class="kicker">Before</span>
+            <h3>Main friction</h3>
+            <ul class="list">
+              <li>Module navigation was competent but offered little guidance on what to learn next.</li>
+              <li>The project queue was a plain textarea, so duplicates and status were easy to miss.</li>
+              <li>The page discussed agents conceptually, but the project itself shipped no local custom-agent workflow around the artifact.</li>
+              <li>There was no dedicated before / after artifact capturing how the page had evolved.</li>
+            </ul>
+          </div>
+          <div class="mini-card after">
+            <span class="kicker">After</span>
+            <h3>What improved</h3>
+            <ul class="list">
+              <li>A recommended-next-modules strip now gives the page a clearer textbook-like runway.</li>
+              <li>The queue board parses the existing queue text and surfaces active work plus duplicate repo names.</li>
+              <li>A one-click starter queue now loads public-safe practice lanes into the project queue.</li>
+              <li>A new Subagent Studio section links to the local prompt, agents, playbook, and external reference material.</li>
+              <li>The project now includes reusable `.github` instructions, prompt, and agent files for future improvement cycles.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>What stayed stable</h2>
+        <ul class="list">
+          <li>The page is still fully self-contained HTML, CSS, and JavaScript.</li>
+          <li>The localStorage key and the export/import behavior were preserved.</li>
+          <li>The broader visual language, companion-guide pattern, and reading-first structure stayed intact.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Architecture decision</h2>
+        <ul class="list">
+          <li>Use VS Code-native custom agents now because the work is local, file-based, and benefits from handoffs more than background execution.</li>
+          <li>Keep LangGraph or deepagents as the upgrade path only when the workflow needs background jobs, cancellation, or remote workers.</li>
+        </ul>
+      </article>
+
+      <article class="card wide">
+        <h2>Files Changed Or Added</h2>
+        <div class="file-grid">
+          <div class="mini-card">
+            <span class="kicker">Updated</span>
+            <h3><code>readme.html</code></h3>
+            <p>New guided next steps, queue board, subagent studio, and richer companion guide links.</p>
+          </div>
+          <div class="mini-card">
+            <span class="kicker">Added</span>
+            <h3><code>.github/</code> workflow assets</h3>
+            <p>Workspace instructions, HTML instructions, one prompt, and four custom-agent files.</p>
+          </div>
+          <div class="mini-card">
+            <span class="kicker">Added</span>
+            <h3><code>deep-dives/subagent-studio.html</code></h3>
+            <p>A local guide explaining the workflow and the decision to stay VS Code-native first.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card wide">
+        <h2>Workflow Evidence</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Stage</th>
+              <th>Evidence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Research</td>
+              <td>Reviewed the target page, sibling guides, existing local agent patterns, official docs, and GitHub exemplars before implementation.</td>
+            </tr>
+            <tr>
+              <td>Design</td>
+              <td>Implemented focused upgrades in the main page instead of rewriting the project or adding a framework.</td>
+            </tr>
+            <tr>
+              <td>Review</td>
+              <td>Validated the edited HTML file after each main pass and preserved the existing local state model.</td>
+            </tr>
+            <tr>
+              <td>Evidence</td>
+              <td>This report and the Subagent Studio playbook now live alongside the upgraded page as reusable references.</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+    </section>
+
+    <section class="footer">
+      <p>The important change is not just that the page looks better. The project now contains a repeatable Copilot workflow for improving itself, with a visible record of what the workflow produced.</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "Copilot Mastery Studio",
+  "short_name": "Copilot Mastery",
+  "id": "./readme.html",
+  "start_url": "./readme.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#08192a",
+  "theme_color": "#0f2942",
+  "description": "A portable curriculum and command center for mastering GitHub Copilot in VS Code.",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
