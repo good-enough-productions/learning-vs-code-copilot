@@ -4,7 +4,7 @@ A self-contained HTML workbook and companion playbooks for learning GitHub Copil
 
 ## Live Site
 
-After GitHub Pages is enabled, the site will be available from the repository Pages URL.
+https://good-enough-productions.github.io/learning-vs-code-copilot/
 
 ## Main Files
 
