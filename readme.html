@@ -676,160 +676,6 @@
       color: var(--ink);
     }
 
-    .spotlight-grid,
-    .studio-grid,
-    .queue-grid,
-    .queue-summary {
-      display: grid;
-      gap: 14px;
-    }
-
-    .spotlight-grid,
-    .queue-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .studio-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      margin-top: 16px;
-    }
-
-    .queue-summary {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      margin-bottom: 16px;
-    }
-
-    .spotlight-card,
-    .queue-card,
-    .queue-metric {
-      padding: 18px;
-      border-radius: 20px;
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.48);
-    }
-
-    .spotlight-card h4,
-    .queue-card h4,
-    .queue-metric strong {
-      margin: 0;
-      font-family: "Fraunces", Georgia, serif;
-      color: var(--ink);
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-    }
-
-    .queue-metric strong {
-      display: block;
-      font-size: 1.65rem;
-      margin-bottom: 6px;
-    }
-
-    .spotlight-card p,
-    .queue-card p,
-    .queue-metric span {
-      color: var(--ink-soft);
-      line-height: 1.6;
-    }
-
-    .spotlight-kicker,
-    .section-label {
-      display: block;
-      margin-bottom: 8px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(18, 38, 58, 0.64);
-    }
-
-    .section-label {
-      margin-top: 18px;
-    }
-
-    .spotlight-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 14px 0 16px;
-    }
-
-    .spotlight-meta span {
-      display: inline-flex;
-      align-items: center;
-      padding: 7px 10px;
-      border-radius: 999px;
-      background: rgba(18, 38, 58, 0.06);
-      border: 1px solid rgba(18, 38, 58, 0.12);
-      color: var(--ink);
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
-    .queue-card-head {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 7px 10px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .status-pill.neutral {
-      background: rgba(18, 38, 58, 0.08);
-      color: var(--ink);
-      border: 1px solid rgba(18, 38, 58, 0.12);
-    }
-
-    .status-pill.accent {
-      background: rgba(45, 122, 109, 0.14);
-      color: #1b5c50;
-      border: 1px solid rgba(45, 122, 109, 0.22);
-    }
-
-    .status-pill.success {
-      background: rgba(45, 122, 109, 0.2);
-      color: #145247;
-      border: 1px solid rgba(45, 122, 109, 0.28);
-    }
-
-    .status-pill.warning {
-      background: rgba(240, 191, 77, 0.2);
-      color: #7a5c12;
-      border: 1px solid rgba(240, 191, 77, 0.24);
-    }
-
-    .queue-card.duplicate {
-      border-color: rgba(218, 107, 45, 0.34);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 0 0 1px rgba(218, 107, 45, 0.08);
-    }
-
-    .queue-issue {
-      margin: 12px 0 0;
-      font-weight: 700;
-      color: #8d4e28;
-    }
-
-    .empty-board {
-      padding: 18px;
-      border-radius: 18px;
-      border: 1px dashed rgba(18, 38, 58, 0.18);
-      color: var(--ink-soft);
-      text-align: center;
-      background: rgba(255, 255, 255, 0.42);
-    }
-
     .command-card {
       padding: 14px;
       border: 1px solid var(--line);
@@ -990,11 +836,6 @@
       .track-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-
-      .spotlight-grid,
-      .queue-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
     }
 
     @media (max-width: 1180px) {
@@ -1084,11 +925,6 @@
       .reader-inner {
         padding: 20px;
       }
-
-      .studio-grid,
-      .queue-summary {
-        grid-template-columns: 1fr;
-      }
     }
 
     @media (max-width: 720px) {
@@ -1109,11 +945,6 @@
       .track-grid,
       .stat-grid,
       .module-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .spotlight-grid,
-      .queue-grid {
         grid-template-columns: 1fr;
       }
 
@@ -1149,7 +980,7 @@
   <div id="app"></div>
   <input id="import-input" type="file" accept="application/json" hidden>
   <script>
-    const APP_VERSION = "2026.07";
+    const APP_VERSION = "2026.06";
     const STORAGE_KEY = "copilotMasteryStudioState";
 
     const trackDescriptions = {
@@ -1194,93 +1025,7 @@
         label: "Project workbook",
         url: "./deep-dives/project-workbook.html",
         note: "A notebook-style template for turning existing repos into practice labs."
-      },
-      {
-        label: "Subagent studio playbook",
-        url: "./deep-dives/subagent-studio.html",
-        note: "The research -> design -> review workflow for improving HTML artifacts with custom agents."
-      },
-      {
-        label: "Before / after upgrade report",
-        url: "./readme-before-after.html",
-        note: "A visual record of what changed in this studio and why the new workflow exists."
       }
-    ];
-
-    const subagentAssets = [
-      {
-        label: "Subagent studio playbook",
-        url: "./deep-dives/subagent-studio.html",
-        note: "The local guide for the research -> design -> review -> evidence loop."
-      },
-      {
-        label: "Improvement workflow prompt",
-        url: "./.github/prompts/improve-learning-artifact.prompt.md",
-        note: "The entry point for running the improvement cycle in VS Code Copilot."
-      },
-      {
-        label: "Studio orchestrator agent",
-        url: "./.github/agents/studio-orchestrator.agent.md",
-        note: "Coordinates the researcher, designer, and reviewer subagents."
-      },
-      {
-        label: "Before / after report",
-        url: "./readme-before-after.html",
-        note: "Evidence that the workflow produced a concrete upgrade, not just a plan."
-      }
-    ];
-
-    const subagentFlow = [
-      "Researcher scans the target HTML, sibling guides, official docs, and GitHub exemplars before any edits happen.",
-      "Designer makes the smallest focused HTML/CSS/JS changes that improve navigation, content clarity, or practical workflow support.",
-      "Reviewer runs the adversarial feedback loop: navigation, accessibility, localStorage safety, and evidence quality before the work is considered done.",
-      "The cycle ends with a visible artifact: a before / after page, a companion guide, or a reusable prompt that survives the chat session."
-    ];
-
-    const subagentPrinciples = [
-      "Stay VS Code-native first. This project is local, file-centric, and benefits more from tool restrictions and handoffs than from remote runtime infrastructure.",
-      "Use the reviewer as the adversarial feedback loop from the interactive-artifact note: build, critique, tighten, then publish the evidence.",
-      "Treat the queue, workbench, and notes as a ROM / RAM / HDD model: durable assets, active scratchpad, and lesson-local memory living in one artifact."
-    ];
-
-    const hybridUpgradeSignals = [
-      "Move to LangGraph or deepagents only when you need long-running background jobs, cancellation, or live job tracking IDs.",
-      "A hybrid model makes sense when research and implementation must run in parallel or when workers need different compute and tool profiles.",
-      "If the workflow still fits in one repo, one browser page, and one improvement cycle, custom agents plus prompt files are the simpler and safer default."
-    ];
-
-    const externalAgentReferences = [
-      {
-        label: "VS Code custom agents docs",
-        url: "https://code.visualstudio.com/docs/copilot/customization/custom-agents",
-        note: "The canonical reference for .agent.md files, tool lists, handoffs, and subagent availability in VS Code."
-      },
-      {
-        label: "GitHub custom agents docs",
-        url: "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/create-custom-agents",
-        note: "Useful when you want the same agent profile ideas to travel beyond the editor into GitHub-hosted Copilot surfaces."
-      },
-      {
-        label: "Agentic Platform Engineering",
-        url: "https://github.com/microsoftgbb/agentic-platform-engineering",
-        note: "A practical repo showing chained prompts, custom agents, and event-driven Copilot workflows."
-      },
-      {
-        label: "LangChain async subagents",
-        url: "https://github.com/langchain-ai/async-deep-agents",
-        note: "The upgrade path when you need background execution, cancellation, and tracked subagent jobs."
-      }
-    ];
-
-    const starterProjectQueueItems = [
-      "Learning VS Code Copilot | turn the studio into a repeatable artifact-improvement cockpit | run M04 skills-agents and validate the review loop | active",
-      "Extension cleanup sandbox | reduce architecture drift and repeated cleanup prompts | run M03 instructions-prompts for repo rules | active",
-      "Agent handoff lab | tighten agent descriptions, handoffs, and reviewer policy | run M04 skills-agents with an agent-file review pass | review",
-      "Extraction pipeline drill | harden extraction flow and failure handling | run M05 MCP servers and M06 automation loops | active",
-      "Transcript workflow demo | simplify transcript processing and delivery evidence | run M06 automation loops with one reproducible task | queued",
-      "Pattern library notebook | document the MCP and agent patterns worth reusing | run M09 repo research and pattern extraction | queued",
-      "Artifact refresh pass | improve a secondary HTML surface with the new subagent workflow | run M07 browser validation and visual QA | queued",
-      "Integration planning sketch | map state, sync, and integration boundaries before more features | run M10 platform literacy and M11 delivery strategy | queued"
     ];
 
     const modules = [
@@ -1385,22 +1130,30 @@
         focusPoints: [
           "Use plain chat when you want fast reasoning, prompt files when the request repeats, and agent mode when you want tool execution or orchestration.",
           "Prefer narrow context over mega-prompts. Good orchestration beats raw token volume.",
-          "When comparing models, hold instructions and context constant so you are evaluating the model, not your prompt drift."
+          "When comparing models, hold instructions and context constant so you are evaluating the model, not your prompt drift.",
+          "Bad output falls into three categories: wrong answer, partial answer, or hallucinated reference. Each has a different recovery path, and only one of them is fixed by re-prompting.",
+          "When Copilot refuses, times out, or returns a low-quality answer, the first diagnosis is context quality, not model choice."
         ],
         officialFacts: [
           "Prompt files are standalone Markdown requests that you invoke manually in chat rather than auto-attached guidance.",
           "Prompt files can specify <code>agent</code>, <code>model</code>, and <code>tools</code> in frontmatter.",
-          "VS Code guidance explicitly positions prompt files for single focused tasks, while skills and agents take over when you need bundled assets or stronger persona and tool control."
+          "VS Code guidance explicitly positions prompt files for single focused tasks, while skills and agents take over when you need bundled assets or stronger persona and tool control.",
+          "VS Code lets you switch models mid-conversation. Use this deliberately when a task changes character, not reflexively when the first answer disappoints.",
+          "The context window budget matters for quality. Large attached files, multi-file diffs, and long conversation history all compete for the same limited space."
         ],
         labs: [
           "Turn one repeated chat request into a prompt file spec before you implement it.",
           "Run the same task in regular chat and in agent mode, then note where tool use changes the outcome.",
-          "Create a five-line checklist for what context you bring into every non-trivial Copilot request."
+          "Create a five-line checklist for what context you bring into every non-trivial Copilot request.",
+          "Deliberately trigger a bad output by over-stuffing context or giving an ambiguous instruction. Document which diagnostic step identified the real problem.",
+          "Compare two models on one real task you already know the right answer to. Record model, context, instruction, quality, and whether you would pay that cost again."
         ],
         artifacts: [
           "A prompt-vs-agent comparison note.",
           "A context checklist you can keep in your profile or workspace docs.",
-          "A first reusable prompt request that has a clear output format."
+          "A first reusable prompt request that has a clear output format.",
+          "A personal failure-diagnosis card: three output failure types and the first repair move for each.",
+          "A model comparison table with at least one real task row filled in."
         ],
         docs: [
           {
@@ -1445,6 +1198,53 @@
             <li>Say what evidence counts as success: tests, screenshots, docs, or a runnable change.</li>
             <li>Capture repeated instructions into files instead of rewriting them in chat.</li>
           </ul>
+          <h3>Output failure diagnosis card</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Failure type</th><th>Symptom</th><th>First repair move</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Wrong answer</td>
+                  <td>Confident but factually incorrect or misread requirements</td>
+                  <td>Clarify the outcome and add a concrete counter-example. Do not just re-run.</td>
+                </tr>
+                <tr>
+                  <td>Partial answer</td>
+                  <td>Correct in intent but incomplete, truncated, or missing edge cases</td>
+                  <td>Ask for the missing piece specifically. Avoid broad follow-ups that restart reasoning.</td>
+                </tr>
+                <tr>
+                  <td>Hallucinated reference</td>
+                  <td>Mentions a file, function, or API that does not exist in your repo</td>
+                  <td>Give Copilot the actual file or symbol. Never assume a generated reference is real.</td>
+                </tr>
+                <tr>
+                  <td>Context overflow</td>
+                  <td>Answer ignores key details you provided earlier in the conversation</td>
+                  <td>Start a new chat session with a tighter, focused context slice.</td>
+                </tr>
+                <tr>
+                  <td>Refusal or no-op</td>
+                  <td>Copilot declines or returns a meta-comment instead of working</td>
+                  <td>Simplify the request, remove sensitive-looking strings, or switch to a more capable model.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Model comparison worksheet</h3>
+          <p style="color:var(--muted);line-height:1.6">Hold instructions and context constant. One row per real task you already know the expected output for.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Task</th><th>Model</th><th>Context size</th><th>Quality</th><th>Notes</th></tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="5" style="color:var(--muted);font-style:italic">Fill in after running the same prompt on two models</td></tr>
+              </tbody>
+            </table>
+          </div>
         `
       },
       {
@@ -1697,22 +1497,30 @@ Group notes by user-facing area.
         focusPoints: [
           "Turn recurring terminal work into named tasks with stable inputs and outputs.",
           "Use problem matchers so failures land in the Problems view instead of in a dead terminal scrollback.",
-          "Document which commands the agent is allowed to run automatically and which require explicit approval."
+          "Document which commands the agent is allowed to run automatically and which require explicit approval.",
+          "Compose tasks with <code>dependsOn</code> and <code>dependsOrder</code> to build sequential or parallel pipelines that are readable and repeatable.",
+          "Review every Copilot-generated diff before committing. Speed is not a reason to skip the check; the diff is the cheapest validation step in the loop."
         ],
         officialFacts: [
           "Settings Sync supports User tasks, which makes your personal automation layer portable across machines.",
           "Profiles also include tasks, which makes them a good fit for packaging workflow-specific environments.",
-          "Problem matchers convert raw command output into structured diagnostics, which is the difference between a command log and an actionable feedback loop."
+          "Problem matchers convert raw command output into structured diagnostics, which is the difference between a command log and an actionable feedback loop.",
+          "Background tasks with <code>isBackground: true</code> keep running after the initial output and require a <code>beginPattern</code>/<code>endPattern</code> pair so the task system knows when a cycle completes.",
+          "User-level tasks are created with <strong>Tasks: Open User Tasks</strong> and are available across every workspace without needing a <code>.vscode/tasks.json</code> file."
         ],
         labs: [
           "Create one task for a real build, test, or export step you currently run by hand.",
           "Add or adapt a problem matcher so failures appear as editor-native diagnostics.",
-          "Write a short approval policy for terminal commands in your main repo or profile notes."
+          "Write a short approval policy for terminal commands in your main repo or profile notes.",
+          "Compose two existing tasks with <code>dependsOn</code> so they run in the right sequence from a single invocation.",
+          "Run <code>git diff --staged</code> or the Source Control diff view before a real commit and record what would have been wrong if you had skipped it."
         ],
         artifacts: [
           "One reusable task definition.",
           "One problem matcher-backed repair loop.",
-          "A terminal policy that balances speed with safety."
+          "A terminal policy that balances speed with safety.",
+          "A compound task that chains at least two steps.",
+          "A personal review checklist for Copilot-generated diffs: what to look for before staging."
         ],
         docs: [
           {
@@ -1724,6 +1532,11 @@ Group notes by user-facing area.
             label: "Settings Sync",
             url: "https://code.visualstudio.com/docs/configure/settings-sync",
             note: "Use this to make your user tasks portable."
+          },
+          {
+            label: "VS Code source control",
+            url: "https://code.visualstudio.com/docs/sourcecontrol/overview",
+            note: "Covers the built-in diff view and staging workflow that anchors the review loop."
           }
         ],
         repos: [
@@ -1745,6 +1558,10 @@ Group notes by user-facing area.
           {
             command: "Preferences: Open User Tasks",
             note: "Keep personal automation separate from repo automation when appropriate."
+          },
+          {
+            command: "Tasks: Configure Default Build Task",
+            note: "Bind your most common build or validation step to Ctrl+Shift+B."
           }
         ],
         extraHtml: `
@@ -1755,6 +1572,23 @@ Group notes by user-facing area.
             <li>Let Copilot inspect the structured diagnostics instead of re-pasting the same stack trace into chat.</li>
             <li>Capture the workflow into instructions or prompts once it repeats.</li>
           </ol>
+          <h3>Review before commit — checklist</h3>
+          <p style="color:var(--muted);line-height:1.6">Run this against every non-trivial Copilot-generated change before staging.</p>
+          <ul class="list">
+            <li><strong>Scope</strong>: Does the diff touch only what you asked for? Extra changes are a signal to stop.</li>
+            <li><strong>Deletions</strong>: Are removed lines intentional? Copilot sometimes drops error handling or edge cases silently.</li>
+            <li><strong>New dependencies</strong>: Did any import, require, or package reference appear that you did not request?</li>
+            <li><strong>Secrets and paths</strong>: Does the diff contain hardcoded tokens, local paths, or private strings?</li>
+            <li><strong>Tests</strong>: If a test changed, is the new assertion weaker than the original?</li>
+            <li><strong>Consistency</strong>: Does the change match the code style and naming conventions already in the file?</li>
+          </ul>
+          <h3>Task composition template</h3>
+          <pre>{
+  "label": "Build + Lint",
+  "dependsOrder": "sequence",
+  "dependsOn": ["Build", "Lint"],
+  "group": { "kind": "build", "isDefault": true }
+}</pre>
         `
       },
       {
@@ -2036,16 +1870,21 @@ Fix: Normalize initial form state and rerun the same check.
         officialFacts: [
           "VS Code Settings Sync does not solve web-app state for this curriculum. It solves editor customizations such as prompts, instructions, profiles, tasks, and extensions.",
           "This rebuild is intentionally static so it can live on GitHub Pages or any other simple host without a build system.",
-          "The lack of custom backend support in Settings Sync means your app sync plan should be treated as a separate architecture decision."
+          "The lack of custom backend support in Settings Sync means your app sync plan should be treated as a separate architecture decision.",
+          "GitHub Pages sites on the default subdomain use the pattern <code>username.github.io/repo-name</code>. A custom domain can replace this, but the DNS and CNAME record changes must happen outside VS Code.",
+          "A <code>.nojekyll</code> file in the repo root is required to prevent GitHub Pages from ignoring files and folders that begin with an underscore, such as <code>_app</code> or <code>_data</code>.",
+          "Branch protection rules do not block GitHub Pages deployment, but the Pages source branch must still be writable or the workflow action must have <code>pages: write</code> permissions."
         ],
         labs: [
-          "Publish the app to GitHub Pages or another static host.",
-          "Test it on a phone and record what feels good and what still feels desktop-only.",
-          "Choose one sync path for phase two: export/import only, GitHub-backed JSON, or a lightweight database."
+          "Publish the app to GitHub Pages or another static host and verify it loads from the expected URL.",
+          "Test the hosted app on a phone and record what feels good and what still feels desktop-only.",
+          "Choose one sync path for phase two: export/import only, GitHub-backed JSON, or a lightweight database.",
+          "Make a written list of what Settings Sync moves for you versus what your published app must manage separately. Keep these lists from ever blurring together."
         ],
         artifacts: [
           "A hosted reader.",
           "A deployment note with phone testing results.",
+          "A sync boundary map: two columns, one for editor customizations, one for app state.",
           "A sync roadmap for phase two."
         ],
         repos: [
@@ -2056,6 +1895,22 @@ Fix: Normalize initial form state and rerun the same check.
           }
         ],
         extraHtml: `
+          <h3>Sync boundary map</h3>
+          <p style="color:var(--muted);line-height:1.6">These two buckets do not overlap. Conflating them leads to incorrect sync expectations.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>VS Code Settings Sync handles</th><th>You must handle separately</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>User settings and keybindings</td><td>localStorage progress, notes, queue</td></tr>
+                <tr><td>Extensions and extension state</td><td>Exported state blobs from the web app</td></tr>
+                <tr><td>Profiles (settings + extensions + tasks)</td><td>Gist or database sync for multi-device app state</td></tr>
+                <tr><td>Prompt files and instructions</td><td>Auth sessions and OAuth tokens</td></tr>
+                <tr><td>MCP server configuration</td><td>Workspace-specific files not committed to the repo</td></tr>
+              </tbody>
+            </table>
+          </div>
           <h3>Recommended architecture options</h3>
           <div class="table-wrap">
             <table>
@@ -2355,22 +2210,29 @@ Fix: Normalize initial form state and rerun the same check.
         focusPoints: [
           "Attach every serious module to a real project, repo, or workstream so the course leaves behind working improvements instead of abstract notes.",
           "Keep a deduped queue of projects and a shared workbench notebook so repeated problems become visible across modules.",
-          "Measure before and after whenever possible: prompts repeated, cleanup work removed, validation time reduced, or repo structure clarified."
+          "Measure before and after whenever possible: prompts repeated, cleanup work removed, validation time reduced, or repo structure clarified.",
+          "Promotion is the signal that learning transferred. If you finish three modules and nothing was promoted into a prompt, instruction, task, or profile change, the work did not stick.",
+          "A metric does not have to be a number. A before-and-after diff, a removed manual step, or a completed workbench note counts as evidence."
         ],
         officialFacts: [
           "This app stores module notes, queue items, and workbook text locally so it can stay static-host friendly and work offline as a PWA shell.",
           "Settings Sync can move prompts, instructions, profiles, tasks, extensions, and MCP configuration, but it does not sync this workbook state for you.",
-          "A useful practicum starts with an existing repo, one scoped improvement target, and evidence you can compare later."
+          "A useful practicum starts with an existing repo, one scoped improvement target, and evidence you can compare later.",
+          "The promotion ladder runs: notebook thought → module note → prompt or instruction → task or profile → skill, agent, or MCP workflow. Move up only when the simpler layer is stable."
         ],
         labs: [
           "Queue at least three existing projects you care about and assign one concrete improvement target to each.",
           "Apply one module directly to one repo and capture a before-and-after note in the workbench.",
-          "Promote one repeated lesson from your notebook into a durable asset such as a prompt, instruction, task, or profile tweak."
+          "Promote one repeated lesson from your notebook into a durable asset such as a prompt, instruction, task, or profile tweak.",
+          "Fill in one full row of the measurement worksheet below: name the repo, the friction, the module move applied, and whether it improved the outcome.",
+          "Write a retrospective on a completed sprint: what got promoted, what still requires manual judgment, and what should be encoded next."
         ],
         artifacts: [
-          "A visible project queue.",
-          "A cross-module workbench note.",
-          "One real improvement record tied to a repo you already own."
+          "A visible project queue with at least one improvement target per project.",
+          "A cross-module workbench note with before and after evidence.",
+          "One real improvement record tied to a repo you already own.",
+          "A completed measurement worksheet row you can reference in future sprints.",
+          "One durable promoted asset: a prompt file, an instruction, a task, or a profile note."
         ],
         docs: [
           {
@@ -2419,6 +2281,31 @@ Fix: Normalize initial form state and rerun the same check.
             <li>Record the evidence: diff, command output, screenshot, or workflow note.</li>
             <li>Promote the repeated lesson into a prompt, instruction, task, or profile change.</li>
           </ol>
+          <h3>Measurement worksheet</h3>
+          <p style="color:var(--muted);line-height:1.6">Fill in one row per completed sprint or module application. You do not need a number; you need a comparison.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Project or repo</th>
+                  <th>Friction before</th>
+                  <th>Module applied</th>
+                  <th>Outcome / evidence</th>
+                  <th>What was promoted?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="5" style="color:var(--muted);font-style:italic">Add a row after each real sprint. Compare the promoted column across rows to find patterns.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Promotion decision rules</h3>
+          <ul class="list">
+            <li><strong>Repeat twice, write once.</strong> If you type the same instruction into chat twice, it belongs in a prompt file or <code>.github/instructions/</code>.</li>
+            <li><strong>Repeat in three repos, move to user settings or profile.</strong> If a rule or preference appears in multiple workspace settings, promote it.</li>
+            <li><strong>If a command sequence is stable and you do not want to think about it again, make it a task.</strong></li>
+            <li><strong>If a task + instruction + prompt all serve one workflow, evaluate whether they deserve a skill or agent.</strong></li>
+          </ul>
         `
       },
       {
@@ -2638,109 +2525,11 @@ Fix: Normalize initial form state and rerun the same check.
         .filter(Boolean).length;
     }
 
-    function normalizeQueueValue(value) {
-      return String(value || "").trim().toLowerCase();
-    }
-
-    function parseProjectQueue(value) {
-      const items = String(value)
-        .split(/\r?\n/)
-        .map((line) => line.trim())
-        .filter(Boolean)
-        .map((line, index) => {
-          const parts = line.split("|").map((segment) => segment.trim());
-          const repo = parts[0] || `Queue item ${index + 1}`;
-
-          return {
-            id: `queue-${index + 1}`,
-            repo,
-            friction: parts[1] || "Capture the repeated friction or desired outcome.",
-            nextLab: parts[2] || "Name the next lab, prompt, or validation step.",
-            status: parts[3] || "Queued",
-            normalizedRepo: normalizeQueueValue(repo)
-          };
-        });
-
-      const repoCounts = {};
-
-      items.forEach((item) => {
-        repoCounts[item.normalizedRepo] = (repoCounts[item.normalizedRepo] || 0) + 1;
-      });
-
-      return items.map((item) => ({
-        ...item,
-        duplicate: repoCounts[item.normalizedRepo] > 1
-      }));
-    }
-
-    function isQueueActive(item) {
-      const value = normalizeQueueValue(item.status);
-      return !/(done|complete|shipped|closed|merged|archive|archived)/.test(value);
-    }
-
-    function getQueueTone(status) {
-      const value = normalizeQueueValue(status);
-
-      if (/(done|complete|shipped|closed|merged)/.test(value)) {
-        return "success";
-      }
-
-      if (/(blocked|stalled|waiting|paused|hold)/.test(value)) {
-        return "warning";
-      }
-
-      if (/(active|progress|working|testing|review)/.test(value)) {
-        return "accent";
-      }
-
-      return "neutral";
-    }
-
-    function getRecommendationReason(module, index) {
-      if (module.id === state.activeModule && !state.modules[module.id].complete) {
-        return "Finish the active lesson while its context is still warm.";
-      }
-
-      if (module.track === "Customization") {
-        return "High leverage for reducing repeated prompting in your real repos.";
-      }
-
-      if (module.track === "Workflow") {
-        return "Moves the curriculum from reading into an executable loop.";
-      }
-
-      if (module.track === "Practicum") {
-        return "Turns the lesson into evidence on a real project instead of a note alone.";
-      }
-
-      if (index === 0) {
-        return "This is the nearest unfinished module in your current path.";
-      }
-
-      return `Advances your ${module.track.toLowerCase()} track without opening a new branch of work.`;
-    }
-
-    function getRecommendedModules(limit = 3) {
-      const start = moduleIndex[state.activeModule] || 0;
-      const ordered = modules.slice(start).concat(modules.slice(0, start));
-
-      return ordered
-        .filter((module) => !state.modules[module.id].complete)
-        .slice(0, limit)
-        .map((module, index) => ({
-          module,
-          reason: getRecommendationReason(module, index)
-        }));
-    }
-
     function getCounts() {
-      const queueItems = parseProjectQueue(state.projectQueue);
       const completed = modules.filter((module) => state.modules[module.id].complete).length;
       const labs = modules.filter((module) => state.modules[module.id].lab).length;
       const notes = modules.filter((module) => (state.notes[module.id] || "").trim().length > 0).length;
-      const queuedProjects = queueItems.length;
-      const duplicateProjects = new Set(queueItems.filter((item) => item.duplicate).map((item) => item.normalizedRepo)).size;
-      const activeProjects = queueItems.filter((item) => isQueueActive(item)).length;
+      const queuedProjects = countNonEmptyLines(state.projectQueue);
       const workbenchWords = countWords(state.workbench);
 
       return {
@@ -2748,8 +2537,6 @@ Fix: Normalize initial form state and rerun the same check.
         labs,
         notes,
         queuedProjects,
-        duplicateProjects,
-        activeProjects,
         workbenchWords,
         percent: Math.round((completed / modules.length) * 100)
       };
@@ -2820,17 +2607,6 @@ Fix: Normalize initial form state and rerun the same check.
       anchor.click();
       URL.revokeObjectURL(url);
       showToast("Progress exported.", "success");
-    }
-
-    function loadStarterQueue() {
-      if (state.projectQueue.trim() && !window.confirm("Replace the current queue with suggested projects from this workspace?")) {
-        return;
-      }
-
-      state.projectQueue = starterProjectQueueItems.join("\n");
-      saveState();
-      render();
-      showToast("Suggested queue loaded.", "success");
     }
 
     function resetState() {
@@ -2940,110 +2716,6 @@ Fix: Normalize initial form state and rerun the same check.
           <h3>${title}</h3>
           ${body}
         </section>
-      `;
-    }
-
-    function renderRecommendedModules(items) {
-      if (!items.length) {
-        return '<p class="muted">Everything is already marked complete. Use the queue board and the before / after report to decide what becomes your capstone proof.</p>';
-      }
-
-      return `
-        <div class="spotlight-grid">
-          ${items
-            .map(({ module, reason }) => {
-              const progress = state.modules[module.id];
-              const noteWords = countWords(state.notes[module.id] || "");
-
-              return `
-                <article class="spotlight-card">
-                  <span class="spotlight-kicker">${module.code} · ${module.track}</span>
-                  <h4>${module.title}</h4>
-                  <p>${reason}</p>
-                  <div class="spotlight-meta">
-                    <span>${module.stage}</span>
-                    <span>${module.duration}</span>
-                    <span>${noteWords} note words</span>
-                    <span>${progress.lab ? "Lab signed off" : "Lab pending"}</span>
-                  </div>
-                  <button class="button secondary" data-action="open-module" data-module="${module.id}">${progress.complete ? "Review module" : "Open lesson"}</button>
-                </article>
-              `;
-            })
-            .join("")}
-        </div>
-      `;
-    }
-
-    function renderQueueBoard(items) {
-      if (!items.length) {
-        return '<div class="empty-board">Add one line per initiative using <strong>repo | desired outcome | next lab | status</strong> so the board can surface duplicates and stalled work automatically.</div>';
-      }
-
-      const duplicateRepos = new Set(items.filter((item) => item.duplicate).map((item) => item.normalizedRepo)).size;
-      const activeProjects = items.filter((item) => isQueueActive(item)).length;
-
-      return `
-        <div class="queue-summary">
-          <div class="queue-metric">
-            <strong>${items.length}</strong>
-            <span>Total queued initiatives.</span>
-          </div>
-          <div class="queue-metric">
-            <strong>${activeProjects}</strong>
-            <span>Still active or in progress.</span>
-          </div>
-          <div class="queue-metric">
-            <strong>${duplicateRepos}</strong>
-            <span>Duplicate repo names that should be merged or clarified.</span>
-          </div>
-        </div>
-        <div class="queue-grid">
-          ${items
-            .map(
-              (item) => `
-                <article class="queue-card ${item.duplicate ? "duplicate" : ""}">
-                  <div class="queue-card-head">
-                    <div>
-                      <span class="spotlight-kicker">Repo lane</span>
-                      <h4>${escapeHtml(item.repo)}</h4>
-                    </div>
-                    <span class="status-pill ${getQueueTone(item.status)}">${escapeHtml(item.status)}</span>
-                  </div>
-                  <p><strong>Desired outcome:</strong> ${escapeHtml(item.friction)}</p>
-                  <p><strong>Next lab:</strong> ${escapeHtml(item.nextLab)}</p>
-                  ${item.duplicate ? '<p class="queue-issue">Duplicate repo name detected. Merge the lines or split the initiative more clearly.</p>' : ""}
-                </article>
-              `
-            )
-            .join("")}
-        </div>
-      `;
-    }
-
-    function renderSubagentStudio() {
-      return `
-        <p class="muted">This workspace now treats <strong>readme.html</strong> as both a curriculum and an orchestration lab. The default workflow is VS Code-native: custom agents, prompt files, handoffs, and focused HTML edits. LangGraph stays in reserve for the moment the work needs background jobs or remote workers.</p>
-        <div class="studio-grid">
-          <div>
-            <span class="field-label">Local assets</span>
-            ${renderResources(subagentAssets)}
-          </div>
-          <div>
-            <span class="field-label">Improvement loop</span>
-            ${renderList(subagentFlow)}
-          </div>
-          <div>
-            <span class="field-label">Why this stack first</span>
-            ${renderList(subagentPrinciples)}
-          </div>
-          <div>
-            <span class="field-label">Go hybrid when</span>
-            ${renderList(hybridUpgradeSignals)}
-          </div>
-        </div>
-        <div class="field-label">External exemplars</div>
-        ${renderResources(externalAgentReferences)}
       `;
     }
 
@@ -3172,8 +2844,6 @@ Fix: Normalize initial form state and rerun the same check.
       const counts = getCounts();
       const module = getActiveModule();
       const visibleModules = getVisibleModules();
-      const queueItems = parseProjectQueue(state.projectQueue);
-      const recommendations = getRecommendedModules(3);
       const tier = getTier(counts.completed);
       const trackProgress = getTrackProgress();
       const showBackdrop = window.innerWidth <= 1180 && (state.showNav || state.showNotes);
@@ -3239,7 +2909,7 @@ Fix: Normalize initial form state and rerun the same check.
                       <h3>What this rebuild adds</h3>
                       <ul class="list">
                         <li>A real static runtime that works locally with no framework or build system.</li>
-                        <li>A guided runway: recommended next modules, a clearer queue board, and a companion playbook for the new subagent flow.</li>
+                        <li>A mobile-friendly reader with persistent navigation, module notes, and workbook state.</li>
                         <li>A local-first project queue and shared workbench so the course can improve your existing repos instead of living only as reference material.</li>
                       </ul>
                     </section>
@@ -3257,20 +2927,7 @@ Fix: Normalize initial form state and rerun the same check.
                     </section>
                     <section class="card">
                       <h3>Delivery recommendation</h3>
-                      <p class="muted">Treat this as a static command center first. GitHub Pages remains the right initial host, and VS Code-native custom agents are the right first orchestration layer. Add backend sync or LangGraph only when the workflow actually needs them.</p>
-                    </section>
-                    <section class="card">
-                      <h3>Subagent loop</h3>
-                      <ul class="list">
-                        <li>Research first: inspect the artifact, sibling guides, official docs, and GitHub examples before editing.</li>
-                        <li>Design second: update the HTML and companion pages without breaking the localStorage contract.</li>
-                        <li>Review third: use a read-only reviewer to challenge accessibility, navigation, and evidence quality before you call the work done.</li>
-                      </ul>
-                    </section>
-                    <section class="card wide">
-                      <h3>Recommended next modules</h3>
-                      <p class="muted">Use this as the textbook-style on-ramp. The closest unfinished modules stay visible so the studio behaves less like a flat catalog and more like a guided sequence.</p>
-                      ${renderRecommendedModules(recommendations)}
+                      <p class="muted">Treat this as a static command center first. GitHub Pages is the right initial host, and local-first state is the right first persistence model. Add backend sync only when it becomes product-critical.</p>
                     </section>
                     <section class="card wide">
                       <h3>Track map</h3>
@@ -3292,22 +2949,10 @@ Fix: Normalize initial form state and rerun the same check.
                       <h3>Companion guides</h3>
                       ${renderResources(companionGuides)}
                     </section>
-                    <section class="card wide">
-                      <h3>Subagent studio</h3>
-                      ${renderSubagentStudio()}
-                    </section>
-                    <section class="card wide">
-                      <h3>Queue board</h3>
-                      <p class="muted">The textarea stays intentionally lightweight, but this board turns it into a more honest practice lane by surfacing duplicates, active work, and the next lab at a glance.</p>
-                      ${renderQueueBoard(queueItems)}
-                    </section>
                     <section class="card">
                       <h3>Project practice queue</h3>
-                      <textarea id="project-queue" class="paper-area" data-field="project-queue" placeholder="One line per project. Example: Extension cleanup sandbox | cleanup extension architecture | review prompt + test loop | active">${escapeHtml(state.projectQueue)}</textarea>
-                      <p class="muted">${counts.activeProjects} active item${counts.activeProjects === 1 ? "" : "s"}. ${counts.duplicateProjects ? `${counts.duplicateProjects} duplicate repo name${counts.duplicateProjects === 1 ? " is" : "s are"} flagged for cleanup.` : "No duplicate repo names are flagged right now."}</p>
-                      <div class="quick-actions">
-                        <button class="button secondary" data-action="load-starter-queue">Load suggested queue</button>
-                      </div>
+                      <textarea id="project-queue" class="paper-area" data-field="project-queue" placeholder="One line per repo or initiative. Example: DB-Toolkit | cleanup extension architecture | next: review prompt + test loop">${escapeHtml(state.projectQueue)}</textarea>
+                      <p class="muted">${counts.queuedProjects} queued item${counts.queuedProjects === 1 ? "" : "s"}. Keep one line per project so duplicates and stalled work are obvious.</p>
                     </section>
                     <section class="card">
                       <h3>Shared workbench</h3>
@@ -3415,11 +3060,6 @@ Fix: Normalize initial form state and rerun the same check.
 
       if (action === "import-state") {
         importInput.click();
-        return;
-      }
-
-      if (action === "load-starter-queue") {
-        loadStarterQueue();
         return;
       }
 

@@ -210,7 +210,9 @@
         <p>Keep one line per repo or initiative. This makes duplicates visible and keeps stalled work honest.</p>
         <pre>repo | desired outcome | next lab | evidence to look for
 Extension cleanup sandbox | clean extension architecture | instruction file audit | easier review diff
-podcast transcripts | reduce manual post-processing | task + prompt loop | fewer repeated edits</pre>
+Extraction pipeline drill  | reduce manual post-processing | task + prompt loop | fewer repeated edits
+Transcript workflow demo   | repeatable export steps | background task + matcher | validated output
+Agent handoff lab          | stable handoff between agents | skill design review | clean handoff log</pre>
       </article>
 
       <article class="card">
@@ -229,32 +231,61 @@ podcast transcripts | reduce manual post-processing | task + prompt loop | fewer
           <thead>
             <tr>
               <th>Field</th>
-              <th>What to capture</th>
+              <th>Before sprint</th>
+              <th>After sprint</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Repo</td>
-              <td>Name the project and the surface you are touching.</td>
+              <td>Repo / surface</td>
+              <td colspan="2">Name the project and the specific area you are touching.</td>
             </tr>
             <tr>
               <td>Friction</td>
-              <td>Describe the repeated prompt, setup issue, messy structure, or validation gap you want to reduce.</td>
+              <td>The repeated prompt, setup issue, or validation gap right now.</td>
+              <td>What the same scenario looks like after the sprint.</td>
+            </tr>
+            <tr>
+              <td>Prompt repeat count</td>
+              <td>How many times you type the same instruction into chat per session.</td>
+              <td>Same count after the improvement is in place.</td>
+            </tr>
+            <tr>
+              <td>Build / test cycle time</td>
+              <td>Rough time from code change to validated result today.</td>
+              <td>Same cycle after automation or task improvements.</td>
+            </tr>
+            <tr>
+              <td>Review friction</td>
+              <td>What you check manually before each commit.</td>
+              <td>What the checklist or task now handles for you.</td>
             </tr>
             <tr>
               <td>Module move</td>
-              <td>Name the module you are applying and the artifact it should produce.</td>
+              <td colspan="2">Name the module you applied and the artifact it produced.</td>
             </tr>
             <tr>
               <td>Evidence</td>
-              <td>Record the diff, command output, screenshot, or workflow note that proves the repo improved.</td>
+              <td colspan="2">Diff, command output, screenshot, or workflow note proving the repo improved.</td>
             </tr>
             <tr>
               <td>Promotion</td>
-              <td>State what should become a prompt, instruction, task, profile, or skill after the sprint.</td>
+              <td colspan="2">What became a prompt, instruction, task, profile, or skill after the sprint.</td>
             </tr>
           </tbody>
         </table>
+      </article>
+
+      <article class="card">
+        <h2>Validation Checklist</h2>
+        <p>Run this before treating a sprint result as done.</p>
+        <ul class="list">
+          <li><strong>Safe to commit?</strong> The diff shows only what you intended. No secrets, no stray paths, no weakened tests.</li>
+          <li><strong>Safe to promote?</strong> You have used this pattern at least twice and can describe when it applies.</li>
+          <li><strong>Evidence captured?</strong> The before state and the after state are both written down somewhere reviewable.</li>
+          <li><strong>Promotion layer chosen?</strong> You have named the right layer: prompt, instruction, task, profile, or skill.</li>
+          <li><strong>Queue updated?</strong> The sprint item is retired or advanced. No ghost entries linger.</li>
+        </ul>
       </article>
 
       <article class="card">
@@ -264,6 +295,21 @@ podcast transcripts | reduce manual post-processing | task + prompt loop | fewer
           <li>What repeated instruction should stop living only in chat?</li>
           <li>What evidence actually proves the workflow got better?</li>
           <li>What should stay local because it is context-specific?</li>
+          <li>If I handed this workflow to a teammate today, what would still require verbal explanation?</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Public-Safe Project Anchors</h2>
+        <p>Use these labels when referencing your own work in notes, queue rows, or evidence captures without naming private repos.</p>
+        <ul class="list">
+          <li><strong>Extension cleanup sandbox</strong> — architecture audit, instruction file design, governance rules</li>
+          <li><strong>Agent handoff lab</strong> — skill design, agent orchestration, custom persona handoffs</li>
+          <li><strong>Extraction pipeline drill</strong> — task automation, background watchers, output validation</li>
+          <li><strong>Transcript workflow demo</strong> — processing loops, prompt-to-task promotion, export consistency</li>
+          <li><strong>Pattern library notebook</strong> — prompt patterns, reusable instructions, template design</li>
+          <li><strong>Artifact refresh pass</strong> — evidence cycles, before-and-after capture, promotion review</li>
+          <li><strong>Integration planning sketch</strong> — MCP setup, tool governance, scope and trust decisions</li>
         </ul>
       </article>
 

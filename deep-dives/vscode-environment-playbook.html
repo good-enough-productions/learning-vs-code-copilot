@@ -258,6 +258,46 @@
         <p>Keep profiles purpose-based rather than client-based. A research profile can favor reading, search, and note capture. A build profile can hold the heavy extension stack. A review profile can stay quiet and diff-friendly.</p>
       </article>
 
+      <article class="card">
+        <h2>Built-in Profile Templates</h2>
+        <p>When you create a new profile via <strong>Profiles: Create Profile…</strong>, VS Code offers these templates as a starting point.</p>
+        <ul class="list">
+          <li><strong>Python</strong> — Pylance, debugger, and Python-specific settings pre-configured.</li>
+          <li><strong>Node.js</strong> — JavaScript / TypeScript defaults, npm scripts, and debugger config.</li>
+          <li><strong>Data Science</strong> — Jupyter, Python kernel, and notebook-friendly UI settings.</li>
+          <li><strong>Doc Writer</strong> — Word wrap, spell check, and clean writing defaults; heavy extension stack disabled.</li>
+          <li><strong>Angular</strong> — Angular Language Service and TypeScript tooling bundled.</li>
+          <li><strong>Java (Spring)</strong> — Spring Boot tools, Maven support, and Java debugger.</li>
+        </ul>
+        <p>Use a template as a base, then prune and add until the profile matches your actual workflow rather than the template assumption.</p>
+      </article>
+
+      <article class="card wide">
+        <h2>Profile Export, Import, and Team Sharing</h2>
+        <p>Export any profile to a <code>.code-profile</code> file or a GitHub Gist. The file captures settings, extensions, snippets, tasks, and UI state in one portable bundle.</p>
+        <pre># Export via command palette
+Profiles: Export Profile…   → save as .code-profile or publish to Gist
+
+# Import from file or Gist URL
+Profiles: Import Profile…   → paste Gist URL or open .code-profile
+
+# Associate a workspace with a profile
+Right-click a profile in the Profiles view → Use for Current Workspace</pre>
+        <p>For team sharing: export to a Gist, paste the URL into your README or onboarding doc. New team members import once and get the same extension set and task definitions without a manual setup walkthrough.</p>
+      </article>
+
+      <article class="card">
+        <h2>Machine-Specific Exclusions</h2>
+        <p>Some settings should not follow you across every device. Use <code>settingsSync.ignoredSettings</code> to block them from syncing.</p>
+        <pre>"settingsSync.ignoredSettings": [
+  "terminal.integrated.shell.windows",
+  "python.defaultInterpreterPath",
+  "java.home",
+  "remote.SSH.defaultExtensions"
+]</pre>
+        <p>Typical candidates: shell paths, interpreter locations, hardware-specific rendering flags, and remote extension auto-install lists that differ between desktop and laptop.</p>
+      </article>
+
       <article class="card wide">
         <h2>Decision Ladder</h2>
         <table>

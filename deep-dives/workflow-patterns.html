@@ -275,6 +275,38 @@
       </article>
 
       <article class="card">
+        <h2>Failure Recovery Loop</h2>
+        <div class="diagram">
+          <div class="step"><strong>Observe</strong><span>Bad output received — wrong answer, hallucinated reference, refusal, or truncation.</span></div>
+          <div class="arrow">--&gt;</div>
+          <div class="step"><strong>Classify</strong><span>Wrong answer? Partial answer? Hallucinated path? Context overflow? Refusal?</span></div>
+          <div class="arrow">--&gt;</div>
+          <div class="step"><strong>Minimal add</strong><span>Add the one piece of missing context, not a wholesale rewrite of the request.</span></div>
+          <div class="arrow">--&gt;</div>
+          <div class="step"><strong>Retry</strong><span>Re-run with the targeted fix. Do not escalate model choice until you have tried context repair.</span></div>
+          <div class="arrow">--&gt;</div>
+          <div class="step"><strong>Log lesson</strong><span>If the failure repeats across sessions, encode the missing context into an instruction or prompt file.</span></div>
+        </div>
+        <p>Use this when output disappoints but you are not sure whether the problem is the model, the context, or the request shape.</p>
+      </article>
+
+      <article class="card">
+        <h2>Review Before Commit Loop</h2>
+        <div class="diagram">
+          <div class="step"><strong>Change produced</strong><span>Copilot or inline edit generates a modification.</span></div>
+          <div class="arrow">--&gt;</div>
+          <div class="step"><strong>Read the diff</strong><span>Open the Source Control diff view. Read every changed line before staging.</span></div>
+          <div class="arrow">--&gt;</div>
+          <div class="step"><strong>Scope check</strong><span>Does the diff touch only what you asked for? Flag extra changes immediately.</span></div>
+          <div class="arrow">--&gt;</div>
+          <div class="step"><strong>Run task</strong><span>Fire the relevant problem matcher or build task. Confirm zero new diagnostics.</span></div>
+          <div class="arrow">--&gt;</div>
+          <div class="step"><strong>Approve or repair</strong><span>Stage and commit with a brief evidence note, or repair the scope and re-run.</span></div>
+        </div>
+        <p>Use this after every non-trivial Copilot edit. Speed is not a reason to skip the check; the diff is the cheapest safety step in the loop.</p>
+      </article>
+
+      <article class="card">
         <h2>Promotion Ladder</h2>
         <ul class="list">
           <li>Notebook thought: keep it local until it repeats.</li>
